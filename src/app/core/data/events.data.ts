@@ -5,7 +5,8 @@ export const EVENTS_DATA: TimelineEvent[] = [
     date: 'December 2025',
     title: 'Segunda Escuela Peruana de Computación Cuántica',
     location: 'Online / Quantum Quipu',
-    description: 'A week intensive of lectures on quantum computing, with a closing hackathon.',
+    description:
+      'A one-week intensive of lectures on quantum computing, with a written exam and a closing hackathon.',
   },
   {
     date: 'November 2025',

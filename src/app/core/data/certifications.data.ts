@@ -11,6 +11,14 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     iconColor: 'text-yellow-500',
   },
   {
+    title: 'IQM Quantum Summer School 2026',
+    issuer: 'IQM Academy',
+    date: 'Aug 2026',
+    type: 'Certificate',
+    icon: '►',
+    iconColor: 'text-chainmail',
+  },
+  {
     title: 'Quantum Chemistry, with Variational Quantum Eigensolver',
     issuer: 'IBM Quantum',
     date: 'Jul 2026',
