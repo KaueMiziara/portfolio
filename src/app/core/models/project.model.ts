@@ -12,6 +12,7 @@ export interface Project {
   status: 'Active' | 'Completed' | 'Planned' | 'Winner' | string;
   summary: string;
   tags: string[];
+  date?: string;
   details?: string;
   link?: ProjectLink;
 }
