@@ -6,43 +6,57 @@ export const RESEARCH_DATA: Project[] = [
     title: 'Quantum Transfer Learning for Dementia Detection',
     type: 'R&D',
     status: 'Active',
-    tags: ['PennyLane', 'Qiskit', 'Hybrid QNN', 'PyTorch', 'Medical Imaging'],
+    date: 'Jan 2026 - Present',
+    tags: ['Qiskit', 'PyTorch', 'Hybrid QNN', 'Feature Maps', 'Medical Imaging'],
     summary:
-      'Implementation of Hybrid Quantum-Classical Neural Networks to enhance dementia detection accuracy in MRI scans using the OASIS-2 dataset.',
+      'Undergraduate research on how quantum feature maps affect hybrid quantum-classical models for dementia detection in MRI scans (OASIS-2), starting from a published model and using a statistical protocol built to tell real effects from seed noise.',
     details: `
-      <p><strong>Scope:</strong> This undergraduate research project focuses on reproducing and extending the findings of <em>"Quantum Transfer Learning to Boost Dementia Detection" (Bhowmik et al., 2025)</em>. The goal is to validate if quantum-enhanced models can outperform classical baselines in resource-constrained medical scenarios.</p>
+      <p><strong>Scope:</strong> This undergraduate research project at UNESP, supervised by Dr. Felipe Mahlow (started in January 2026, officially registered in June 2026), studies how feature maps affect the performance and noise resilience of hybrid Quantum Transfer Learning models, starting from <em>"Quantum Transfer Learning to Boost Dementia Detection" (Bhowmik et al., 2025)</em>.</p>
 
-      <p class="mt-2"><strong>Methodology:</strong> We are constructing a <strong>"Dressed Quantum Network"</strong> architecture. This involves using a pre-trained classical CNN (LeNet) for feature extraction, freezing its weights, and feeding the latent vectors into a Variational Quantum Circuit (VQC) via Angle Embedding.</p>
+      <p class="mt-2"><strong>Methodology:</strong> The model is a <strong>"Dressed Quantum Network"</strong>: a frozen classical CNN (LeNet) extracts features, a classical pre-net feeds them to a variational quantum circuit, and a classical post-net classifies. Because differences between configurations are of the order of the noise across seeds, configurations are selected on validation data only, with five patient-grouped cross-validation folds and a fixed 41-patient test cohort. Differences are judged with paired Wilcoxon tests (Holm-corrected) and patient-level bootstrap intervals. The paper's protocol does not describe a validation set separate from the test set. A classical control head with the same 6-dimensional bottleneck separates the effect of classical compression from the effect of the circuit.</p>
 
-      <p class="mt-2"><strong>Roadmap:</strong></p>
+      <p class="mt-2"><strong>Findings so far:</strong></p>
       <ul class="list-disc list-inside mt-1">
-        <li><strong>Phase 1:</strong> Reproduce the reported 91.29% accuracy benchmark using PyTorch and PennyLane.</li>
-        <li><strong>Phase 2:</strong> Benchmark the model's resilience against noise using IBM Qiskit simulators and real hardware backends.</li>
-        <li><strong>Phase 3:</strong> Investigate alternative Quantum Feature Maps to optimize the classification boundary.</li>
+        <li>The embedding as described in the paper does not depend on its inputs (it only changes global phases), so I fixed the embedding with a Hadamard layer and added tests that require a varying output and non-zero gradients from every circuit.</li>
+        <li>The published gains have not been reproduced so far.</li>
+        <li>A diagnostic at initialization showed the ZZ feature map is about 20 times more sensitive to its inputs than the angle embedding, while the scale of the weight gradients is the same, which rules out a barren plateau as the main explanation.</li>
+        <li>PennyLane was used at first and then removed: its exact adjoint gradients do not exist on hardware, and Qiskit is needed anyway to run on IBM QPUs. With a stochastic gradient, Qiskit matched its accuracy.</li>
+      </ul>
+
+      <p class="mt-2"><strong>Roadmap:</strong> Six planned activities.</p>
+      <ul class="list-disc list-inside mt-1">
+        <li><strong>A1. Baseline reproduction (done):</strong> Data pipeline, the hybrid classical-quantum architecture with angle embedding, and first trainings on classical simulators to set reference metrics.</li>
+        <li><strong>A2. Alternative feature maps (done):</strong> Angle, RX and ZZ feature maps, five variational blocks (with and without data re-uploading) and a trainability analysis from 4 to 10 qubits.</li>
+        <li><strong>A3. Classical encoding optimization (in progress):</strong> Classical pre-processing of the order and weighting of the features fed to the circuit, alongside the revised evaluation protocol: a cross-validation pilot is running to measure the variance across seeds and folds, followed by a parameter study.</li>
+        <li><strong>A4. Hardware execution (planned):</strong> Transpilation to the constraints of IBM hardware and execution of the variational models on real QPUs.</li>
+        <li><strong>A5. Noise analysis and benchmarking (planned):</strong> Simulated noise models (depolarization, relaxation), error mitigation, and a statistical comparison between the baseline, the simulated models and the hardware runs.</li>
+        <li><strong>A6. Scientific writing (planned):</strong> Final report and a paper for a conference or journal.</li>
       </ul>
     `,
-    // link: { text: 'View Repository', url: '#' },
+    link: {
+      text: 'View Repository',
+      url: 'https://github.com/IC-QML-QTL-Dementia-Detection/dementia-boost',
+    },
   },
+
   {
-    id: 'qedft-hubbard-benchmark',
-    title: 'Quantum-Enhanced DFT for Correlated Systems',
+    id: 'hpc-galaxy-dynamics',
+    title: 'HPC for Galaxy Dynamics Simulations',
     type: 'R&D',
-    status: 'Planning',
-    tags: ['Yao.jl', 'VQE', 'DFT', 'Fermi-Hubbard', 'Quantum Simulation'],
+    status: 'Completed',
+    date: 'Apr 2022 - Dec 2022',
+    tags: ['HPC', 'Linux', 'RAID', 'Python', 'Monte Carlo'],
     summary:
-      'Reproduction and extension of the QEDFT algorithm to approximate Exchange-Correlation functionals for the Fermi-Hubbard model, benchmarking simulations against real hardware data.',
+      'Undergraduate research at UNIVAP on the computing infrastructure of an astrophysics group focused on galaxy dynamics: administration of a Linux research cluster and its storage, plus a Monte Carlo training project.',
     details: `
-    <p><strong>Scope:</strong> This research project aims to reproduce the results of the paper <em>"Enhancing density functional theory using the variational quantum eigensolver" (Sheridan et al., 2024)</em>. The core objective is to demonstrate how quantum computers can approximate the Exchange-Correlation (XC) functional to boost classical DFT accuracy in strongly correlated systems, specifically using the Fermi-Hubbard model as a benchmark.</p>
+      <p><strong>Context:</strong> My first undergraduate research position, in a group studying galaxy dynamics through simulations. The group depended on a reliable computing environment, so my part was the infrastructure that supported its research.</p>
 
-    <p class="mt-2"><strong>Methodology:</strong> The approach utilizes a hybrid quantum-classical scheme. We employ the Variational Quantum Eigensolver (VQE) to generate XC functionals from small lattice instances (e.g., 1x4, 2x2) on a quantum processor. These functionals are then interpolated and injected into a classical DFT loop to simulate larger inhomogeneous systems. The implementation will initially leverage the <strong>Yao.jl</strong> framework in Julia to match the reference paper's stack.</p>
-
-    <p class="mt-2"><strong>Roadmap:</strong></p>
-    <ul class="list-disc list-inside mt-1">
-      <li><strong>Phase 1:</strong> Theoretical review of Lattice DFT and the Hubbard Model, followed by the reproduction of the paper's results using Julia and Yao.jl.</li>
-      <li><strong>Phase 2:</strong> Expand the analysis by explicitly comparing simulator performance vs. real hardware execution data, addressing the gap in graphical visualizations noted in the original work.</li>
-      <li><strong>Phase 3:</strong> Cross-framework benchmarking (porting the solution to frameworks like Qiskit or PennyLane) and extending the model to support <strong>magnetized systems</strong> (spin-polarized DFT).</li>
-    </ul>
-  `,
-    // link: { text: 'View Repository', url: '#' },
+      <p class="mt-2"><strong>What I did:</strong></p>
+      <ul class="list-disc list-inside mt-1">
+        <li><strong>Cluster administration:</strong> Administered a Linux (RHEL) research cluster with 1 TB of total RAM, used by PhD students, postdocs and professors.</li>
+        <li><strong>Storage:</strong> Set up and maintained RAID storage and managed datasets in the terabyte range, with individual files above 10 TB.</li>
+        <li><strong>Training project:</strong> Generated random particle distributions in Python (uniform in a cube, uniform in a sphere, and following a Plummer density profile) by Monte Carlo sampling, based on a published paper, visualized them in 3D, and compared the radial distribution against the analytic result derived by hand.</li>
+      </ul>
+    `,
   },
 ];
