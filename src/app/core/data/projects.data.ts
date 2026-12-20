@@ -89,6 +89,55 @@ export const PROJECTS_DATA: Project[] = [
   },
 
   {
+    id: 'state-estimation-proximity-alerts',
+    title: 'State Estimation for Machine Proximity Alerts',
+    type: 'Project',
+    status: 'Completed',
+    date: 'April 2026 - October 2026',
+    tags: [
+      'Kalman Filtering',
+      'State Estimation',
+      'Simulation',
+      'Uncertainty Quantification',
+      'Monte Carlo',
+      'Python',
+    ],
+    summary:
+      "Simulator and extended Kalman filter that estimate where two forestry machines are when tree canopy degrades satellite positioning, and raise a graded alarm when they come within 100 m. Built around a forestry machinery manufacturer's operational-safety challenge, entirely in simulation, with a statistical audit of where the filter's own uncertainty can and cannot be trusted.",
+    details: `
+    <p><strong>Problem:</strong> Warn the operators of two heavy forestry machines when they are less than 100 m apart, even though the satellite signal that gives their positions is degraded by the canopy, with errors of tens of meters. A fixed threshold on raw positions either misses real approaches or raises false alarms in a band as wide as the sensor error. The project came from a forestry machinery manufacturer's challenge, and there was no affiliation with the company nor any review of the work by it.</p>
+
+    <p class="mt-2"><strong>Approach:</strong> Rather than call for better, costlier sensors, the work gets more out of the ones the machines already carry, by modeling how the signal degrades and how uncertain each estimate is. It followed a theory-first order: state the model and its assumptions, derive the results, write tests from them, and only then write the code and run experiments.</p>
+
+    <p class="mt-2"><strong>Implementation:</strong></p>
+    <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
+      <li><strong>Model:</strong> Each machine is a unicycle with state (x, y, heading, speed), integrated at 50 Hz. Observability was proved (position alone loses heading when the machine stops) and then checked numerically.</li>
+      <li><strong>Filter:</strong> A four-state extended Kalman filter per machine, with analytic Jacobians checked against finite differences, angle wrapping and the Joseph-form covariance update.</li>
+      <li><strong>Canopy:</strong> Georeferenced canopy polygons inflate the declared measurement covariance, so the filter distrusts the satellite fix without any switching logic, plus time-correlated multipath modeled as a Gauss-Markov process.</li>
+      <li><strong>Decision:</strong> The uncertainty of the estimated distance is propagated with the delta method, a conservative bound (distance minus 2 sigma) is tested against the threshold, and a three-level alarm with hysteresis reacts to it.</li>
+      <li><strong>Code and simulation:</strong> Fixed-step simulator with a human-operated machine, telemetry pipeline (ring buffer, streaming metrics, JSON Lines) and live dashboard. The test suite has 390 tests (more test code than domain code), with static typing and linting enforced before every commit.</li>
+    </ul>
+
+    <p class="mt-2"><strong>Results (200 seeded runs, 600,000 steps):</strong></p>
+    <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
+      <li>No step with the machines closer than 100 m went without a critical alarm, against 40% missed when the same threshold is applied to raw satellite positions.</li>
+      <li>Error in the estimated distance fell from 20 m to 1.6 m, and the filter's gain under canopy decayed as predicted by theory, at a fitted rate between the two analytical limits.</li>
+      <li>Hysteresis only matters on a noisy signal: the alarm toggled about 400 times per minute on raw positions, against exactly 4 transitions per run on the filter's output.</li>
+    </ul>
+
+    <p class="mt-2"><strong>What the audit found:</strong></p>
+    <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
+      <li>The filter is statistically consistent in open sky but overconfident under canopy, and most of all in the first seconds after leaving it, because the time-correlated error is not in its noise model. The conservative bound was violated in about 11% of steps under canopy, against a 2.3% theoretical ceiling, and the alarm still held because of the geometry of the scenario.</li>
+      <li>A causal test confirmed the explanation: declaring the residual bias variance to the filter cut the error-consistency statistic (NEES) by a factor of 15. The full fix, estimating the bias as a state, is left as future work.</li>
+      <li>Comparing theory against code found several defects the tests had missed. Process and measurement noise shared one random seed in the 1D baseline, which inflated its error reduction from 96% to 98%. A Jacobian term was missing, and a built-in consistency indicator was measuring the wrong quantity.</li>
+    </ul>
+
+    <p class="mt-2"><strong>Limits:</strong> All sensors are synthetic, with a single two-machine scenario, rectangular canopy regions and parameters chosen by inspection, so the results describe the method and are no prediction for real hardware. A simulated LoRa signal-strength channel was modeled and characterized, but not fused into the filter; the Cramér-Rao bound shows that fusing it would help by at most a factor of 1.4.</p>
+    `,
+    // link: private repository for now.
+  },
+
+  {
     id: 'qml-mnist-benchmark',
     title: 'Hybrid QML Framework Benchmark',
     type: 'Project',
