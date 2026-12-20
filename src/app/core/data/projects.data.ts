@@ -29,14 +29,42 @@ export const PROJECTS_DATA: Project[] = [
   },
 
   {
+    id: 'confectionery-planning-system',
+    title: 'Purchasing and Production Planner for a Confectionery',
+    type: 'Project',
+    status: 'Active',
+    date: 'October 2026 - Present',
+    tags: ['MILP', 'Constraint Programming', 'Optimization', 'OR-Tools CP-SAT', 'HiGHS', 'Python'],
+    summary:
+      'Decision-support system for a fine-confectionery business that proposes what to buy and what to produce, when and by whom, from orders, recipes and stock. A MILP plans the purchases and a CP-SAT model schedules the production, with an independent plan verifier. Freelance project, in the design and formulation phase.',
+    details: `
+    <p><strong>Problem:</strong> A made-to-order confectionery has to match what was sold with what is in stock and in production in the week of each event. Buying too much wastes perishable ingredients, and buying too little or too late breaks deadlines, while the same few people are needed for production, deliveries, tastings and shopping trips. The first version of this project was a registry (recipes, stock, sales). It was reframed as a decision system that proposes plans, with the registry as its data source.</p>
+
+    <p class="mt-2"><strong>Approach:</strong></p>
+    <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
+      <li><strong>Purchasing:</strong> A mixed-integer program (HiGHS) for multi-item lot sizing, with shelf life per stock lot and after opening, a choice between suppliers' offers and package sizes, shared fixed costs per shopping trip or online order, storage capacity and safety stock.</li>
+      <li><strong>Production:</strong> A constraint programming schedule (OR-Tools CP-SAT) with optional batches, people and locations, active and passive step phases, minimum and maximum lags between steps, fixed commitments, and a choice between refrigerating and freezing intermediates.</li>
+      <li><strong>Integration:</strong> The two models run in sequence with feedback, and a single combined model is kept as a comparison to measure what the decomposition costs.</li>
+      <li><strong>Objectives:</strong> Lexicographic in three levels (rule violations, cost in currency, working-day quality) with tolerances between levels. There is always a plan: rules that may be broken at a cost become penalties and the violations are shown explicitly.</li>
+      <li><strong>Human in the loop:</strong> The planner proposes, a person accepts. Manual edits are kept fixed, changes against the current plan are penalized more the closer they are to the present, and 2 to 3 alternative plans can be compared.</li>
+    </ul>
+
+    <p class="mt-2"><strong>Design principles:</strong> Fixed model, instance as data: hiring someone, a vacation, a new product or a new supplier is a data edit, with nothing specific to one business in the code. Every plan goes through a verifier written independently of the model, and quality is measured in a simulator of the rolling plan-execute-recalibrate cycle, against baseline policies. Durations and yields are meant to be estimated from usage with Bayesian models.</p>
+
+    <p class="mt-2"><strong>Current state:</strong> Requirements, domain model and both formulations are written, and are being adapted to the client's operation. The next steps are the verifier and a synthetic instance generator, so the models can be built and tested before real data. No solver results yet.</p>
+    `,
+    // link: private client project.
+  },
+
+  {
     id: 'vqe-portfolio-optimization',
     title: 'Quantum Portfolio Optimization',
     type: 'Project',
-    status: 'Active',
-    date: 'Apr 2024 - Present',
+    status: 'On-hold',
+    date: 'Apr 2024 - Dec 2026',
     tags: ['Qiskit', 'VQE', 'QUBO', 'Dimod', 'Finance'],
     summary:
-      'Portfolio selection on ten stocks from the Brazilian stock exchange (B3), formulated as a QUBO and solved with VQE, to be benchmarked against a brute-force classical baseline. Started in 2024, paused in 2025 and resumed in November 2026.',
+      'Portfolio selection on ten stocks from the Brazilian stock exchange (B3), formulated as a QUBO and solved with VQE, to be benchmarked against a brute-force classical baseline.',
     details: `
     <p><strong>Scope:</strong> This project investigates whether a NISQ-era variational algorithm can be applied to portfolio selection. It uses five years of historical prices for ten assets of the IBOVESPA index.</p>
 
