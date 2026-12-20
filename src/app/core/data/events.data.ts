@@ -5,25 +5,25 @@ export const EVENTS_DATA: TimelineEvent[] = [
     date: 'December 2025',
     title: 'Segunda Escuela Peruana de Computación Cuántica',
     location: 'Online / Quantum Quipu',
-    description: 'A week intensive of lectures about Quantum Computing, with a closing hackathon.',
+    description: 'A week intensive of lectures on quantum computing, with a closing hackathon.',
   },
   {
     date: 'November 2025',
     title: 'Qiskit Fall Fest Argentina 2025',
     location: 'Online / FIUBA',
-    description: 'A month of lectures about Quantum Computing.',
+    description: 'A month of lectures on quantum computing.',
   },
   {
     date: 'November 2025',
     title: 'Qiskit Fall Fest Brazil 2025 - UFABC Edition',
     location: 'Online / UFABC',
-    description: 'A week with lectures about Quantum Computing and a hackathon.',
+    description: 'A week of lectures on quantum computing and a hackathon.',
   },
   {
     date: 'November 2025',
     title: 'Qiskit Fall Fest Brazil 2025',
     location: 'Online',
-    description: 'Two-weeks of lectures about Quantum Computing.',
+    description: 'Two weeks of lectures on quantum computing.',
   },
   {
     date: 'September 2025',
@@ -43,32 +43,32 @@ export const EVENTS_DATA: TimelineEvent[] = [
     title: 'Qiskit Global Summer School 2025',
     location: 'Online / IBM Quantum',
     description:
-      'A deep dive into historical and advanced quantum computing concepts, as a celebration for the International Year of Quantum Utility, emphasizing practical implementation using Qiskit primitives.',
+      "'The Past, Present, and Future of Quantum Computing': two weeks of lectures and labs, held in honor of the International Year of Quantum Science and Technology.",
   },
   {
     date: 'December 2024',
     title: 'QBronze Brazil 2024',
     location: 'Online',
-    description: 'Lectures and Workshops about Quantum Computing in Qiskit.',
+    description: 'Lectures and workshops on quantum computing in Qiskit.',
   },
   {
     date: 'November 2024',
     title: 'Qiskit Fall Fest Brazil 2024',
     location: 'Online',
-    description: 'Two-week intensive of lectures about Quantum Computing.',
+    description: 'Two weeks of intensive lectures on quantum computing.',
   },
   {
     date: 'July 2024',
     title: 'Qiskit Global Summer School 2024',
     location: 'Online / IBM Quantum',
     description:
-      'Two-week intensive course on quantum utility and error mitigation using the new Qiskit 1.0 SDK.',
+      "'The Path to Utility': two weeks of lectures and labs on utility-scale experiments and error mitigation with Qiskit 1.0.",
   },
   {
-    date: 'May 2024',
+    date: 'June 2024',
     title: 'IBM Quantum Challenge 2024',
     location: 'Online / IBM Quantum',
     description:
-      'A global coding challenge testing the ability to utilize the latest IBM Quantum hardware features and the Qiskit 1.0 SDK.',
+      "IBM's online coding challenge on Qiskit 1.0 and utility-scale experiments, with labs on VQE, transpilation and circuit knitting.",
   },
 ];
