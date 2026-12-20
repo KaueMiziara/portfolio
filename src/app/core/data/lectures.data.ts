@@ -22,7 +22,7 @@ export const LECTURES_DATA: Project[] = [
     summary:
       'First checkpoint presentation of my 2026 Qiskit Advocate Mentorship Program project: observables and expectation values for Qiskit.jl.',
     details: `<p>The project adds Julia support for observables and expectation values to Qiskit.jl: a Julia interface to Qiskit's <code>SparseObservable</code>, then Estimator support in QiskitIBMRuntime.jl.</p>`,
-    // link: { text: 'Slides', url: '...' },
+    link: { text: 'View Slides', url: '/slides/qamp-2026-checkpoint-1.pdf' },
   },
   {
     id: 'qff-albania-core-algorithms',
@@ -49,7 +49,7 @@ export const LECTURES_DATA: Project[] = [
     summary:
       'Poster presented at the XLIX Congresso Paulo Leal Ferreira (IFT-UNESP and ICTP-SAIFR): feature map optimization for quantum transfer learning on MRI. Preliminary results; the protocol has since been revised.',
     details: `<p>Presented the state of the undergraduate research project at the time: a frozen classical backbone feeding a variational quantum circuit, comparing quantum feature maps on a patient-grouped split of OASIS-2 MRI data. The poster states its own limits (one split, one backbone, small cohorts), and the evaluation protocol has been revised since.</p>`,
-    // link: { text: 'View Poster', url: '...' },
+    link: { text: 'View Poster', url: '/posters/cplf-2026-poster.pdf' },
   },
   {
     id: 'estathon-mentorship',
@@ -104,7 +104,7 @@ export const LECTURES_DATA: Project[] = [
       'Introduction to quantum computing concepts for Technical High School students in the Systems Development track.',
     tags: ['Outreach', 'High School', 'QML', 'Cryptography'],
     details: `<p>A conceptual overview of quantum mechanics without heavy math, focusing on interference and the potential of quantum computing for machine learning and cryptography.</p>`,
-    // link: { text: 'Check the Slides', url: '#' },
+    link: { text: 'View Slides (Portuguese)', url: '/slides/far-beyond-web-dev.pdf' },
   },
   {
     id: 'espiando-a-lua',
