@@ -2,6 +2,33 @@ import { Project } from '../models/project.model';
 
 export const PROJECTS_DATA: Project[] = [
   {
+    id: 'qamp-qiskit-jl-observables',
+    title: 'Observables for Qiskit.jl',
+    type: 'Project',
+    status: 'Active',
+    date: 'Nov 2026 - Present',
+    tags: ['Julia', 'Qiskit.jl', 'Open Source', 'Observables', 'QAMP'],
+    summary:
+      'Open-source work to bring observables and expectation values to Qiskit.jl, the Julia interface to Qiskit, as a mentee of the Qiskit Advocate Mentorship Program (QAMP) 2026.',
+    details: `
+    <p><strong>The gap:</strong> In Julia, <a href="https://github.com/Qiskit/Qiskit.jl" target="_blank" rel="noopener noreferrer" class="underline">Qiskit.jl</a> can already build and transpile circuits, and sampling on IBM hardware works through QiskitIBMRuntime.jl. There is no interface for writing a Hamiltonian as an observable, so expectation values require processing bitstrings by hand. Without them, variational algorithms and energy estimates are out of reach.</p>
+
+    <p class="mt-2"><strong>Approach:</strong> Observables already exist in Qiskit's C API, but using them from Julia means calling C directly and managing raw pointers. The goal is an idiomatic interface, one that plugs into the functions Julia users already know through multiple dispatch. Every stage starts with a design sketch in a GitHub issue, which is discussed and agreed with the mentors before it lands as a small pull request.</p>
+
+    <p class="mt-2"><strong>Plan:</strong></p>
+    <ul class="list-disc list-inside mt-1">
+      <li><strong>Observables (first milestone):</strong> Construct from Pauli labels, inspect and display, then arithmetic (<a href="https://github.com/Qiskit/Qiskit.jl/issues/7" target="_blank" rel="noopener noreferrer" class="underline">Qiskit.jl #7</a>).</li>
+      <li><strong>Layouts:</strong> Apply a transpiled circuit's layout to an observable (Qiskit.jl #69).</li>
+      <li><strong>Estimator:</strong> Estimator primitive support for IBM hardware, in QiskitIBMRuntime.jl (#15).</li>
+      <li><strong>Tutorial:</strong> Expectation values of a Hamiltonian, run on IBM hardware.</li>
+    </ul>
+
+    <p class="mt-2"><strong>Progress so far:</strong> A prototype was reviewed and the design for adding terms to an observable is agreed: one function with two methods. The core method takes bit terms, validates and sorts the indices, converts them to 0-based and calls the C API. A convenience method takes a Pauli string, converts it and calls the core. Next is opening the pull request for it, then inspection of observables. I work on this with another mentee.</p>
+    `,
+    link: { text: 'View Design Issue', url: 'https://github.com/Qiskit/Qiskit.jl/issues/7' },
+  },
+
+  {
     id: 'vqe-portfolio-optimization',
     title: 'Quantum Portfolio Optimization',
     type: 'Project',
