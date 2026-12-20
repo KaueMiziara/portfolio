@@ -5,11 +5,11 @@
     <div class="hero-subtitle">
       <div class="md:hidden flex flex-col gap-2">
         <span>&lang; Quantum Computing &rang;</span>
-        <span>&lang; Software Engineering &rang;</span>
+        <span>&lang; Scientific Computing &rang;</span>
       </div>
       <div class="hidden md:block">
         &lang; Quantum Computing <span class="text-chainmail mx-2">|</span> &dagger;
-        <span class="text-chainmail mx-2">|</span> Software Engineering &rang;
+        <span class="text-chainmail mx-2">|</span> Scientific Computing &rang;
       </div>
     </div>
   </div>
@@ -28,7 +28,7 @@
       ensuring theoretical models translate into reproducible, scalable software simulations.
     </p>
     <p class="text-rune-blue font-tech text-xs mt-4 tracking-wider">
-      // CURRENT STATUS: QISKIT ADVOCATE | RESEARCH INTERN
+      // CURRENT STATUS: QISKIT ADVOCATE | UNDERGRADUATE RESEARCHER
     </p>
     <div class="mt-6 pt-4 border-t border-chainmail/10 flex justify-end">
       <app-social-links />
@@ -42,10 +42,12 @@
     <!-- CARD: ARSENAL -->
     <app-quantum-card title="Skillset" [attr.title]="null" icon="⚔">
       <div class="flex flex-wrap gap-2 mb-2">
+        <span class="tag-pill text-polished-silver border-rune-blue/30">Python</span>
+        <span class="tag-pill text-polished-silver border-rune-blue/30">PyTorch</span>
         <span class="tag-pill text-polished-silver border-rune-blue/30">Qiskit</span>
-        <span class="tag-pill">Go</span>
-        <span class="tag-pill">Rust</span>
-        <span class="text-xs text-chainmail self-center ml-1">+10 more</span>
+        <span class="tag-pill text-polished-silver border-rune-blue/30">PennyLane</span>
+        <span class="tag-pill text-polished-silver border-rune-blue/30">Julia</span>
+        <span class="text-xs text-chainmail self-center ml-1">+25 more</span>
       </div>
 
       <div details>
@@ -55,26 +57,62 @@
               Quantum Computing
             </h4>
             <div class="flex flex-wrap gap-2">
-              <span class="tag-pill">Qiskit</span>
-              <span class="tag-pill">PennyLane</span>
-              <span class="tag-pill">Dimod</span>
+              <span class="tag-pill text-polished-silver border-rune-blue/30">Qiskit</span>
+              <span class="tag-pill text-polished-silver border-rune-blue/30">PennyLane</span>
               <span class="tag-pill">Yao.jl</span>
+              <span class="tag-pill">Dimod</span>
+              <span class="tag-pill">VQE</span>
+              <span class="tag-pill">QAOA</span>
             </div>
           </div>
           <div>
             <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
-              Backend & Systems
+              Machine Learning &amp; Data
             </h4>
             <div class="flex flex-wrap gap-2">
-              <span class="tag-pill">Go (Golang)</span>
+              <span class="tag-pill text-polished-silver border-rune-blue/30">Python</span>
+              <span class="tag-pill">R</span>
+              <span class="tag-pill">SQL</span>
+              <span class="tag-pill text-polished-silver border-rune-blue/30">PyTorch</span>
+              <span class="tag-pill">NumPy</span>
+              <span class="tag-pill">Pandas</span>
+              <span class="tag-pill">PostgreSQL</span>
+              <span class="tag-pill">Statistical Testing</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
+              Optimization
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">JuMP</span>
+              <span class="tag-pill">HiGHS</span>
+              <span class="tag-pill">QUBO</span>
+              <span class="tag-pill">Simulated Annealing</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
+              Scientific Computing
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill text-polished-silver border-rune-blue/30">Julia</span>
+              <span class="tag-pill">C/C++</span>
+              <span class="tag-pill">Linux</span>
+              <span class="tag-pill">HPC</span>
+              <span class="tag-pill">Monte Carlo Methods</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">Software</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">Go</span>
               <span class="tag-pill">Rust</span>
-              <span class="tag-pill">Python</span>
-              <span class="tag-pill">Julia</span>
               <span class="tag-pill">Java</span>
               <span class="tag-pill">Kotlin</span>
               <span class="tag-pill">C#</span>
               <span class="tag-pill">Docker</span>
-              <span class="tag-pill">PostgreSQL</span>
+              <span class="tag-pill">AWS / Azure</span>
             </div>
           </div>
         </div>
@@ -98,7 +136,9 @@
 
       <!-- Count hint -->
       <div class="text-xs text-chainmail italic">
-        + {{ allCerts().length - highlightedCerts().length }} other certificates (Hover to view)
+        + {{ allCerts().length - highlightedCerts().length }} other certificates
+        <span class="hidden md:inline">(Hover to view)</span>
+        <span class="md:hidden">(Tap to view)</span>
       </div>
 
       <!-- Details: Full Scrollable List -->
@@ -126,7 +166,7 @@
         </div>
         <div class="px-2 py-1 border border-chainmail/20 rounded bg-void-navy/30 text-center">
           <div class="text-polished-silver font-bold">English</div>
-          <div class="text-[10px] text-chainmail uppercase">C2</div>
+          <div class="text-[10px] text-chainmail uppercase">C1</div>
         </div>
       </div>
 
@@ -138,7 +178,7 @@
           </div>
           <div class="flex justify-between items-center border-b border-chainmail/10 pb-1">
             <span class="text-sm text-polished-silver">English</span>
-            <span class="text-xs text-rune-blue">C2 (Fluent)</span>
+            <span class="text-xs text-rune-blue">C1 (Advanced)</span>
           </div>
           <div class="flex justify-between items-center border-b border-chainmail/10 pb-1">
             <span class="text-sm text-polished-silver">Spanish</span>
@@ -163,18 +203,34 @@
       </div>
       <div details>
         <div class="max-h-48 overflow-y-auto pr-2 custom-scrollbar space-y-4 mt-2">
-          <div>
-            <div class="text-sm text-polished-silver font-semibold">Undergraduate Researcher</div>
-            <div class="text-xs text-chainmail">Jan 2026 - Present</div>
-            <p class="text-xs text-chainmail/80 mt-1">Enhancing DFT with VQE</p>
+          <div class="flex items-start gap-2">
+            <div class="mt-0.5 text-xs text-chainmail">►</div>
+            <div>
+              <div class="text-sm text-polished-silver font-semibold">Undergraduate Researcher</div>
+              <div class="text-xs text-chainmail">Jan 2026 - Present</div>
+              <p class="text-xs text-chainmail/80 mt-1">
+                Quantum Transfer Learning for Dementia Detection &middot; UNESP
+              </p>
+            </div>
           </div>
-          <div>
-            <div class="text-xs text-chainmail">Jan 2026 - Present</div>
-            <p class="text-xs text-chainmail/80 mt-1">QTL To Boost Dementia Detection</p>
+          <div class="flex items-start gap-3">
+            <div class="mt-1 text-rune-blue">♦</div>
+            <div>
+              <div class="text-polished-silver font-bold">B.Eng. Computer Engineering</div>
+              <div class="text-xs text-chainmail uppercase tracking-wider">
+                UNIVAP &middot; 2022 &middot; Transferred
+              </div>
+            </div>
           </div>
-          <div>
-            <div class="text-xs text-chainmail">Apr 2022 - Dec 2022</div>
-            <p class="text-xs text-chainmail/80 mt-1">HPC for Galaxy Dynamics simluations</p>
+          <div class="flex items-start gap-2">
+            <div class="mt-0.5 text-xs text-chainmail">►</div>
+            <div>
+              <div class="text-sm text-polished-silver font-semibold">Undergraduate Researcher</div>
+              <div class="text-xs text-chainmail">Apr 2022 - Dec 2022</div>
+              <p class="text-xs text-chainmail/80 mt-1">
+                HPC for Galaxy Dynamics Simulations &middot; UNIVAP
+              </p>
+            </div>
           </div>
         </div>
       </div>
