@@ -2,6 +2,58 @@ import { TimelineEvent } from '../models/community.model';
 
 export const EVENTS_DATA: TimelineEvent[] = [
   {
+    date: 'December 2026',
+    title: 'QAMP 2026 Checkpoint 1',
+    location: 'Online / Qiskit Advocate Mentorship Program',
+    description:
+      'Presentation of my QAMP project, observables for Qiskit.jl, with its design and progress so far.',
+  },
+  {
+    date: 'December 2026',
+    title: 'Nancy de Oliveira Fidalgo Capstone Defense Panel',
+    location: 'São Paulo - Brazil / Nancy de Oliveira Fidalgo State School',
+    description:
+      'Invited external evaluator in the capstone project defenses of technical high school students.',
+  },
+  {
+    date: 'November 2026',
+    title: 'Qiskit Fall Fest Brazil 2026 (Accenture)',
+    location: 'Online / Accenture',
+    description: 'Two weeks of lectures on quantum computing.',
+  },
+  {
+    date: 'November 2026',
+    title: 'Qiskit Fall Fest Albania 2026',
+    location: 'Online / AI Albania',
+    description: 'Lectures on quantum computing. I gave the session on core quantum algorithms.',
+  },
+  {
+    date: 'October 2026',
+    title: 'XLIX Congresso Paulo Leal Ferreira',
+    location: 'São Paulo - Brazil / Instituto Principia and IFT-UNESP',
+    description:
+      'Physics congress for students and researchers, from undergraduates to PhD level, organized by ICTP-SAIFR. I presented a poster with preliminary results of my quantum machine learning research.',
+  },
+  {
+    date: 'September 2026',
+    title: 'Lecture by Enrique Solano (Kipu Quantum)',
+    location: 'São Carlos - Brazil / UFSCar',
+    description: 'Lecture on applications of quantum computing in industry.',
+  },
+  {
+    date: 'August 2026',
+    title: 'IQM Summer School 2026',
+    location: 'Online / IQM',
+    description:
+      'Three days of lectures on quantum computing, with a hands-on lab on IQM hardware.',
+  },
+  {
+    date: 'May 2026',
+    title: 'EstaThon',
+    location: 'São Paulo - Brazil / Nancy de Oliveira Fidalgo State School',
+    description: 'School hackathon, where I mentored student teams.',
+  },
+  {
     date: 'December 2025',
     title: 'Segunda Escuela Peruana de Computación Cuántica',
     location: 'Online / Quantum Quipu',
@@ -71,5 +123,12 @@ export const EVENTS_DATA: TimelineEvent[] = [
     location: 'Online / IBM Quantum',
     description:
       "IBM's online coding challenge on Qiskit 1.0 and utility-scale experiments, with labs on VQE, transpilation and circuit knitting.",
+  },
+  {
+    date: 'September 2022',
+    title: 'Espiando a Lua na Luneta (Peeking at the Moon through the Telescope)',
+    location: 'São José dos Campos - Brazil / UNIVAP Astronomical Observatory',
+    description:
+      'One-day public outreach event, where I volunteered as a monitor, presenting the augmented reality sandbox and explaining physics concepts to visitors.',
   },
 ];
