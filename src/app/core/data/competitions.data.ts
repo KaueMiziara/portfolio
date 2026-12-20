@@ -6,28 +6,29 @@ export const COMPETITIONS_DATA: Project[] = [
     title: 'Mining Logistics - Quantum Quipu',
     type: 'Competition',
     status: 'Winner',
+    date: 'December 2025',
     tags: ['Qiskit', 'VQE', 'Optimization', 'QUBO', 'Logistics'],
     summary:
-      '3rd Place Winner. Solved an open-pit mining logistics problem by optimizing fleet routes using VQE and QUBO formulation. Developed for a Quantum Quipu hackathon.',
+      '3rd place. Fleet routing for an open-pit mine, formulated as a TSP/QUBO and solved with VQE in Qiskit on a 4-location example (16 qubits), for the Quantum Quipu hackathon.',
     details: `
-      <p><strong>Challenge:</strong> Optimize the route of a mining fleet to minimize fuel consumption in a realistic open-pit environment governed by Euclidean geometry and dynamic road blockages.</p>
+      <p><strong>Challenge:</strong> Route a mining fleet to minimize fuel consumption in a realistic open-pit environment, governed by Euclidean geometry and changing road conditions.</p>
 
       <p class="mt-2"><strong>Modeling & Formulation:</strong></p>
       <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
-        <li>Modeled the mine as a spatial graph (<i>N</i> nodes) with strict adherence to <em>Triangular Inequality</em> to ensure physical realism.</li>
-        <li>Implemented dynamic penalty weights (<i>d<sub>ij</sub> = &infin;</i>) to simulate "broken paths" (landslides/maintenance).</li>
-        <li>Mapped the <strong>Traveling Salesperson Problem (TSP)</strong> to a QUBO Hamiltonian with spatial and temporal uniqueness constraints.</li>
+        <li>The challenge gave no coordinate data, so I generated <i>N</i> random nodes on a 2D plane and used Euclidean distances. Random edge weights would often violate the <em>triangle inequality</em>, which no physical road network does.</li>
+        <li>Simulated blocked roads (landslides, maintenance) with infinite-distance penalty weights (<i>d<sub>ij</sub> = &infin;</i>), coded as a very large finite value.</li>
+        <li>Encoded the <strong>Traveling Salesperson Problem (TSP)</strong> as a QUBO with binary variables <i>x<sub>i,t</sub></i> (location <i>i</i> visited at step <i>t</i>): <i>N</i><sup>2</sup> qubits, constraints for one location per step and one visit per location, a cyclic distance cost, and a penalty weight computed from the distance matrix.</li>
       </ul>
 
       <p class="mt-2"><strong>Quantum Execution:</strong></p>
       <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
-        <li>Implemented <strong>VQE</strong> using Qiskit's <code>StatevectorEstimator</code>.</li>
-        <li>Utilized the <strong>RealAmplitudes</strong> ansatz for hardware efficiency (low depth).</li>
-        <li>Optimized parameters via <strong>COBYLA</strong> to successfully converge to the ground state energy, decoding the optimal cyclic route.</li>
+        <li>Example instance: 4 locations, 2 blocked roads, 16 qubits.</li>
+        <li>Ran <strong>VQE</strong> with Qiskit's <code>StatevectorEstimator</code> (noiseless simulation) and the <strong>RealAmplitudes</strong> ansatz, a low-depth, hardware-efficient choice with 32 parameters.</li>
+        <li>Optimized the parameters with <strong>COBYLA</strong> (500 evaluations), and the most probable bitstring (52% of the probability) decoded to the optimal cyclic route.</li>
       </ul>
     `,
     link: {
-      text: 'View Repository',
+      text: 'View Notebook (Spanish)',
       url: 'https://github.com/KaueMiziara/SEPCC25hackathon/blob/main/cepcc25.ipynb',
     },
   },
@@ -37,23 +38,24 @@ export const COMPETITIONS_DATA: Project[] = [
     title: 'BB84 Protocol - Qiskit Fall Fest',
     type: 'Competition',
     status: 'Winner',
+    date: 'November 2025',
     tags: ['Qiskit', 'BB84', 'QKD', 'Cryptography', 'Education'],
     summary:
-      '1st Place Winner. Developed a didactic demonstration of the BB84 QKD protocol, bridging classical cryptography with quantum mechanics using Qiskit.',
+      '1st place. A didactic Qiskit demonstration of the BB84 quantum key distribution protocol, built for the Qiskit Fall Fest hackathon at UFABC.',
     details: `
-      <p><strong>Challenge:</strong> Organized during UFABC's Qiskit Fall Fest, the hackathon challenged teams to explain complex quantum concepts in a didactic and accessible way.</p>
+      <p><strong>Challenge:</strong> At the Qiskit Fall Fest hackathon (UFABC edition), teams had to explain a quantum computing concept in a didactic and accessible way.</p>
 
-      <p class="mt-2"><strong>Our Approach:</strong> Given the critical importance of quantum mechanics to digital security, we chose to demonstrate the <strong>BB84 Quantum Key Distribution</strong> protocol.</p>
+      <p class="mt-2"><strong>Approach:</strong> Since quantum mechanics underpins modern key-distribution security, the team chose the <strong>BB84 Quantum Key Distribution</strong> protocol.</p>
 
-      <p class="mt-2"><strong>Technical Execution:</strong> The project was structured as to:</p>
+      <p class="mt-2"><strong>Implementation:</strong> A notebook, written by the team members, that:</p>
       <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
-        <li>Introduce fundamental concepts like <em>Superposition</em>.</li>
-        <li>Contextualize the need for Symmetric Cryptography.</li>
-        <li>Simulate the full protocol, step-by-step, using the <strong>Qiskit SDK</strong>, visualizing how quantum measurement detects eavesdroppers.</li>
+        <li>Introduces fundamental concepts such as <em>superposition</em>.</li>
+        <li>Explains why symmetric cryptography needs a secure way to share keys.</li>
+        <li>Simulates the full protocol step by step in <strong>Qiskit</strong>, showing how measurement disturbance reveals an eavesdropper.</li>
       </ul>
     `,
     link: {
-      text: 'View Repository',
+      text: 'View Notebook',
       url: 'https://github.com/KaueMiziara/gjk-fallfest-ufabc-2025/blob/main/bb84.ipynb',
     },
   },
@@ -63,18 +65,19 @@ export const COMPETITIONS_DATA: Project[] = [
     title: 'Qiskit Global Summer School 2025',
     type: 'Project',
     status: 'Completed',
-    tags: ['Qiskit', 'Error Correction', 'SQD', 'Quantum Utility'],
+    date: 'July 2025',
+    tags: ['Qiskit', 'QAOA', 'SQD', 'Error Correction'],
     summary:
-      "Completed the 'International Year of Quantum' curriculum received the Quantum Excellence Badge. ",
+      "Completed the 2025 school, 'The Past, Present, and Future of Quantum Computing', including all four labs, and earned the Quantum Excellence badge.",
     details: `
-      <p><strong>Curriculum Overview:</strong> A deep dive into historical and advanced quantum computing concepts, as a celebration for the International Year of Quantum Utility, emphasizing practical implementation using Qiskit primitives.</p>
+      <p><strong>Curriculum Overview:</strong> Two weeks of lectures and labs, held in honor of the International Year of Quantum Science and Technology, from foundational experiments to error correction, with hands-on practice using Qiskit primitives.</p>
 
-      <p class="mt-2"><strong>Labs & Achievements:</strong></p>
+      <p class="mt-2"><strong>Labs:</strong></p>
       <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
-        <li><strong>Lab 1:</strong> <em>Recreating famous experiments:</em> Simulated the very first Quantum Mechanics experiments in Qiskit.</li>
-        <li><strong>Lab 2:</strong> <em>Cutting through the noise:</em> Solved a noisy Max-Cut problem using QAOA and Error Mitigation.</li>
-        <li><strong>Lab 3:</strong> <em>Chemistry Hamiltonian with SQD:</em> Used the Sample-based Quantum Diagonalization algorithm with error mitigation to optimize noisy quantum chemistry simulations.</li>
-        <li><strong>Lab 4:</strong> <em>Quantum Error Correction:</em> Explored quantum error-correcting codes, from the 3-qubit bitflip to complex toric codes.</li>
+        <li><strong>Lab 1:</strong> <em>Recreating famous experiments:</em> Simulated classic quantum mechanics experiments in Qiskit.</li>
+        <li><strong>Lab 2:</strong> <em>Cutting through the noise:</em> Solved a noisy Max-Cut problem using QAOA and error mitigation.</li>
+        <li><strong>Lab 3:</strong> <em>Chemistry Hamiltonian with SQD:</em> Used sample-based quantum diagonalization (SQD) with error mitigation on noisy quantum chemistry simulations.</li>
+        <li><strong>Lab 4:</strong> <em>Quantum Error Correction:</em> Explored error-correcting codes, from the 3-qubit bit-flip code to toric codes.</li>
       </ul>
     `,
     link: {
@@ -88,18 +91,19 @@ export const COMPETITIONS_DATA: Project[] = [
     title: 'Qiskit Global Summer School 2024',
     type: 'Project',
     status: 'Completed',
-    tags: ['Qiskit 1.0', 'Quantum Utility', 'Error Mitigation', 'Excellence'],
+    date: 'July 2024',
+    tags: ['Qiskit 1.0', 'Error Mitigation', 'Quantum Utility', 'Transpilation'],
     summary:
-      "Completed the 'Quantum Utility' curriculum received the Quantum Excellence Badge. Mastered the transition to Qiskit 1.0 and implemented advanced error mitigation techniques.",
+      "Completed the 2024 school, 'The Path to Utility', including all four labs, and earned the Quantum Excellence badge.",
     details: `
-      <p><strong>Curriculum Overview:</strong> The 2024 school marked the era of 'Quantum Utility,' focusing on extracting reliable expectation values from noisy hardware (100+ qubits) without full error correction.</p>
+      <p><strong>Curriculum Overview:</strong> Two weeks of lectures and labs on getting reliable expectation values from noisy hardware (100+ qubits) without full error correction, using Qiskit 1.0.</p>
 
-      <p class="mt-2"><strong>Labs & Achievements:</strong></p>
+      <p class="mt-2"><strong>Labs:</strong></p>
       <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
-        <li><strong>Lab 1:</strong> <em>Transpilation & Optimization:</em> Described how to optimize a quantum circuit.</li>
-        <li><strong>Lab 2:</strong> <em>Utility-Scale Layer Fidelity:</em> How to take metrics to analyse error rates.</li>
-        <li><strong>Lab 3:</strong> <em>Error Mitigation (ZNE):</em> Showcased a set of error suppression methods.</li>
-        <li><strong>Lab 4:</strong> <em>Simulating Nature:</em> Applied error mitigation and optimization techniques to simulate the dynamics of a Heisenberg Spin Chain.</li>
+        <li><strong>Lab 1:</strong> <em>Transpilation & Optimization:</em> Applied transpilation techniques to optimize a quantum circuit.</li>
+        <li><strong>Lab 2:</strong> <em>Utility-Scale Layer Fidelity:</em> Used layer-fidelity metrics to analyse error rates.</li>
+        <li><strong>Lab 3:</strong> <em>Error Mitigation (ZNE):</em> Worked through error suppression and mitigation methods, including zero-noise extrapolation.</li>
+        <li><strong>Lab 4:</strong> <em>Simulating Nature:</em> Applied error mitigation and optimization techniques to simulate the dynamics of a Heisenberg spin chain.</li>
       </ul>
     `,
     link: {
@@ -113,18 +117,21 @@ export const COMPETITIONS_DATA: Project[] = [
     title: 'IBM Quantum Challenge 2024',
     type: 'Project',
     status: 'Completed',
-    tags: ['Qiskit', 'ISA Circuit', 'Transpilation', 'VQE'],
+    date: 'June 2024',
+    tags: ['Qiskit', 'VQE', 'Transpilation', 'Circuit Knitting'],
     summary:
-      'Solved all labs receiving the Achievement Badge. Demonstrated the ability to use Qiskit 1.0 to approach utility-scale quantum experiments and follow Qiskit Patterns to appropriately map, optimize, execute, and process quantum circuits.',
+      'Completed all labs and earned the Achievement badge. Hands-on Qiskit 1.0 work on VQE, transpilation, circuit knitting, Qiskit Serverless and the AI transpiler.',
     details: `
-      <p><strong>The Challenge:</strong> A global coding competition testing the ability to utilize the latest IBM Quantum hardware features and the Qiskit 1.0 SDK.</p>
+      <p><strong>The Challenge:</strong> IBM's annual online coding challenge. The 2024 edition focused on the Qiskit 1.0 SDK and on working toward utility-scale experiments, without requiring hardware.</p>
 
-      <p class="mt-2"><strong>Labs & Achievements:</strong></p>
+      <p class="mt-2"><strong>Labs:</strong></p>
       <ul class="list-disc list-inside mt-1 ml-1 space-y-1 opacity-90">
-        <li><strong>Lab 1:</strong> <em>Qiskit 1.0 First Steps:</em> Manipulating quantum states using the <code>QuantumCircuit</code> object and Primitives V2.</li>
-        <li><strong>Lab 2:</strong> <em>The Transpiler:</em> Mapping circuits to the heavy-hex coupling map of IBM processors efficiently.</li>
-        <li><strong>Lab 3:</strong> <em>Circuit Knitting:</em> Decomposing large circuits into smaller fragments to fit limited hardware connectivity.</li>
-        <li><strong>Lab 4:</strong> <em>Hardware Execution:</em> Running a full VQE instance on a utility-scale device with error suppression enabled.</li>
+        <li><strong>Lab 0:</strong> <em>First Steps:</em> Set up Qiskit 1.0 and ran a first circuit.</li>
+        <li><strong>Lab 1:</strong> <em>Introduction to Qiskit 1.0:</em> Worked with quantum states and the new primitives, including a VQE example.</li>
+        <li><strong>Lab 2:</strong> <em>The Transpiler:</em> Optimized circuits for hardware with the Qiskit transpiler.</li>
+        <li><strong>Lab 3.1:</strong> <em>Circuit Knitting:</em> Split large circuits into smaller fragments that fit limited hardware connectivity.</li>
+        <li><strong>Lab 3.2:</strong> <em>Qiskit Serverless:</em> Revisited the VQE example with transpilation, with optional hardware execution.</li>
+        <li><strong>Lab 3.3:</strong> <em>AI Transpiler:</em> Tried IBM's AI-powered transpilation passes.</li>
       </ul>
     `,
     link: {
