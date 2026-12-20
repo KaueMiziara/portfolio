@@ -55,7 +55,7 @@ export const COMPETITIONS_DATA: Project[] = [
       </ul>
     `,
     link: {
-      text: 'View Notebook',
+      text: 'View Notebook (Portuguese)',
       url: 'https://github.com/KaueMiziara/gjk-fallfest-ufabc-2025/blob/main/bb84.ipynb',
     },
   },

@@ -1,19 +1,27 @@
 import { Certification } from '../models/certification.model';
 
 export const CERTIFICATIONS_DATA: Certification[] = [
-  // {
-  //   title: 'IBM Qiskit Developer Certified',
-  //   issuer: 'IBM Quantum',
-  //   date: 'Certification Pending (Jan 2026)',
-  //   type: 'Certification',
-  //   highlight: true,
-  //   icon: '★',
-  //   iconColor: 'text-yellow-500',
-  // },
+  {
+    title: 'IBM Certified Quantum Computation using Qiskit v2.X Developer - Associate',
+    issuer: 'IBM Professional Certification',
+    date: 'Nov 2026',
+    type: 'Certification',
+    highlight: true,
+    icon: '★',
+    iconColor: 'text-yellow-500',
+  },
+  {
+    title: 'Quantum Chemistry, with Variational Quantum Eigensolver',
+    issuer: 'IBM Quantum',
+    date: 'Jul 2026',
+    type: 'Badge',
+    icon: '►',
+    iconColor: 'text-chainmail',
+  },
   {
     title: 'Quantum Machine Learning',
     issuer: 'IBM Quantum',
-    date: '2026 (Intermediate)',
+    date: 'Apr 2026',
     type: 'Badge',
     icon: '►',
     iconColor: 'text-chainmail',
@@ -29,7 +37,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     title: 'Practical Introduction to Quantum-Safe Cryptography',
     issuer: 'IBM Quantum',
-    date: '2025 (Foundational)',
+    date: 'Oct 2025',
     type: 'Badge',
     icon: '►',
     iconColor: 'text-chainmail',
@@ -37,7 +45,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     title: 'Quantum Business Foundations',
     issuer: 'IBM Quantum',
-    date: '2025 (Foundational)',
+    date: 'Oct 2025',
     type: 'Badge',
     icon: '►',
     iconColor: 'text-chainmail',
@@ -45,7 +53,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     title: 'Qiskit Global Summer School 2025 - Quantum Excellence',
     issuer: 'IBM Quantum',
-    date: '2025 (Advanced)',
+    date: 'Aug 2025',
     type: 'Badge',
     icon: '♦',
     iconColor: 'text-rune-blue',
@@ -53,7 +61,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     title: 'Qiskit Global Summer School 2024 - Quantum Excellence',
     issuer: 'IBM Quantum',
-    date: '2024 (Advanced)',
+    date: 'Aug 2024',
     type: 'Badge',
     icon: '♦',
     iconColor: 'text-rune-blue',
@@ -61,16 +69,15 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     title: 'Variational Algorithm Design',
     issuer: 'IBM Quantum',
-    date: '2024 (Advanced)',
+    date: 'Jul 2024',
     type: 'Badge',
-    highlight: true,
     icon: '♦',
     iconColor: 'text-rune-blue',
   },
   {
     title: 'IBM Quantum Challenge 2024 Achievement',
     issuer: 'IBM Quantum',
-    date: '2024 (Advanced)',
+    date: 'Jun 2024',
     type: 'Badge',
     icon: '♦',
     iconColor: 'text-rune-blue',
@@ -78,7 +85,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     title: 'Basics of Quantum Information',
     issuer: 'IBM Quantum',
-    date: '2024 (Foundational)',
+    date: 'Mar 2024',
     type: 'Badge',
     icon: '►',
     iconColor: 'text-chainmail',
