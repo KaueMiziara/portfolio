@@ -89,6 +89,37 @@ export const PROJECTS_DATA: Project[] = [
   },
 
   {
+    id: 'qml-mnist-benchmark',
+    title: 'Hybrid QML Framework Benchmark',
+    type: 'Project',
+    status: 'On-hold',
+    date: 'January 2026',
+    tags: ['PyTorch', 'PennyLane', 'Qiskit', 'Hybrid QNN', 'Benchmarking'],
+    summary:
+      'Benchmark of PennyLane and Qiskit as backbones of the same hybrid quantum-classical PyTorch classifier, against a classical baseline. Simulation phase finished; hardware execution on hold.',
+    details: `
+    <p><strong>Goal:</strong> Compare how two QML frameworks integrate with PyTorch, looking at the computational cost of simulating quantum circuits on classical hardware as well as accuracy.</p>
+
+    <p class="mt-2"><strong>Implementation:</strong></p>
+    <ul class="list-disc list-inside mt-1">
+      <li><strong>Task:</strong> Binary classification of MNIST digits 0 and 1, resized to 4x4 pixels.</li>
+      <li><strong>Architecture:</strong> A classical pre-net compresses the 16 pixels into 4 features, a swappable backbone processes them, and a classical post-net outputs the class probability. The backbone is injected, so the data pipeline stays the same across models.</li>
+      <li><strong>Backbones:</strong> A linear layer as classical baseline; PennyLane (angle embedding with strongly entangling layers); Qiskit (RX encoding with an EfficientSU2 ansatz and circular entanglement, using the Estimator).</li>
+    </ul>
+
+    <p class="mt-2"><strong>Results (simulation, CPU):</strong></p>
+    <ul class="list-disc list-inside mt-1">
+      <li>All three models reached about 99% accuracy. This task is easy, so it validates that gradients flow through the quantum layers, not that quantum models perform better.</li>
+      <li>Training time differed by orders of magnitude: about 30 seconds for the baseline, 5 minutes for PennyLane and 4.4 hours for Qiskit.</li>
+      <li>The gap comes from the gradient method. PennyLane used adjoint differentiation, which only works on a simulator, while Qiskit used the parameter-shift rule, which also works on real hardware but needs two circuit evaluations per parameter at every step.</li>
+    </ul>
+
+    <p class="mt-2"><strong>Status:</strong> The next phase is deploying the trained models on IBM quantum hardware to measure noise resilience and real runtime.</p>
+    `,
+    link: { text: 'View Repository', url: 'https://github.com/KaueMiziara/qml-qtl-pytorch-mnist' },
+  },
+
+  {
     id: 'ar-topography-sandbox',
     title: 'AR Topographic Sandbox',
     type: 'Project',
