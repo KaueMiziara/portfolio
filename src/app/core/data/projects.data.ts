@@ -82,41 +82,6 @@ export const PROJECTS_DATA: Project[] = [
   },
 
   {
-    id: 'hp-protein-folding',
-    title: 'Quantum Optimization for Protein Folding',
-    type: 'Project',
-    status: 'Completed',
-    date: 'October 2026',
-    tags: ['QAOA', 'Qiskit', 'Optimization', 'CVaR', 'Protein Folding'],
-    summary:
-      'QAOA and CVaR-QAOA applied to folding 6-residue protein fragments in the hydrophobic-polar (HP) lattice model, compared with classical baselines and checked against the exact optimum. Developed for the Qollab hackathon, an event sponsored by IonQ.',
-    details: `
-    <p><strong>Full title:</strong> <em>Quantum Combinatorial Optimization for the Protein Folding Problem using Hydrophobic-Polar Model</em>.</p>
-
-    <p class="mt-2"><strong>Question:</strong> Which QAOA variants find the native fold of a toy protein built from a real fragment, how does success change with circuit depth and objective, and how much of it survives noise?</p>
-
-    <p class="mt-2"><strong>Scope:</strong> Folding in the HP model: a chain of hydrophobic (H) and polar (P) residues placed on a 2D lattice without self-overlap, where each non-bonded H-H contact lowers the energy by 1. Finding the minimum-energy fold is NP-hard. Our instances are two 6-residue fragments of real proteins (ubiquitin and crambin), with 8 qubits each, small enough to simulate exactly. This is a toy model, not a structure predictor.</p>
-
-    <p class="mt-2"><strong>Implementation:</strong></p>
-    <ul class="list-disc list-inside mt-1">
-      <li><strong>Encoding:</strong> Two bits per bond direction, and the fold energy as a diagonal cost over all bitstrings, with a penalty for overlaps. The cost was expanded into Pauli-Z strings (fast Walsh-Hadamard transform) for Qiskit's <code>QAOAAnsatz</code>.</li>
-      <li><strong>Algorithms:</strong> QAOA (depth 1 to 3) and CVaR-QAOA (three tail fractions), trained with COBYLA and random restarts, against random sampling, simulated annealing and an exact brute-force ground truth.</li>
-      <li><strong>Noise:</strong> The trained circuits were measured on a depolarizing-noise simulator with gate and readout errors, and run on a backend in a single job.</li>
-    </ul>
-
-    <p class="mt-2"><strong>Results:</strong></p>
-    <ul class="list-disc list-inside mt-1">
-      <li>CVaR-QAOA was the best quantum variant: on the ubiquitin fragment it reached a ground-state probability of 0.25, against 0.045 for random sampling, while plain QAOA stayed near 0.1.</li>
-      <li>No quantum variant matched simulated annealing, and we claim no quantum advantage.</li>
-      <li>Noise lowered the success rate, and at a 1% two-qubit error the output was close to random sampling.</li>
-    </ul>
-
-    <p class="mt-2"><strong>Limits:</strong> Everything was simulated, at toy scale (8 qubits), with two fragments and 5 seeds per row, so small differences are not significant.</p>
-    `,
-    link: { text: 'View Repository', url: 'https://github.com/JK-Quantum/hp-fold' },
-  },
-
-  {
     id: 'state-estimation-proximity-alerts',
     title: 'State Estimation for Machine Proximity Alerts',
     type: 'Project',
