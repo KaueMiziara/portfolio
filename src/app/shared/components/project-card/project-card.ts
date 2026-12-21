@@ -20,8 +20,6 @@ export class ProjectCard {
         return '♛';
       case 'Project':
         return '⚔';
-      case 'Lecture':
-        return '¶';
       default:
         return '§';
     }

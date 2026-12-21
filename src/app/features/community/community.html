@@ -1,8 +1,8 @@
 <section class="animate-fade-in space-y-16 pb-12">
   <div class="text-center px-4">
-    <h2 class="font-roman text-4xl md:text-5xl text-polished-silver mb-2 text-shadow-lg">
+    <h1 class="font-roman text-4xl md:text-5xl text-polished-silver mb-2 text-shadow-lg">
       Events & Community
-    </h2>
+    </h1>
     <p class="font-tech text-xs md:text-sm text-rune-blue uppercase tracking-widest opacity-80">
       &lang; Writing | Outreach | Learning &rang;
     </p>
@@ -12,11 +12,11 @@
   <!--
   @if (publicationYears().length) {
     <div class="max-w-5xl mx-auto px-4">
-      <h3
+      <h2
         class="font-roman text-2xl text-polished-silver mb-6 border-b border-rune-blue/30 pb-2 inline-block"
       >
         Publications
-      </h3>
+      </h2>
 
       @for (group of publicationYears(); track group.year) {
         <app-year-section [year]="group.year" [count]="group.items.length" [startOpen]="$first">
@@ -35,11 +35,11 @@
 
   <!-- === SECTION: LECTURES  === -->
   <div class="max-w-5xl mx-auto px-4">
-    <h3
+    <h2
       class="font-roman text-2xl text-polished-silver mb-6 border-b border-rune-blue/30 pb-2 inline-block"
     >
       Talks &amp; Mentorship
-    </h3>
+    </h2>
 
     @for (group of lectureYears(); track group.year) {
       <app-year-section [year]="group.year" [count]="group.items.length" [startOpen]="$first">
@@ -56,11 +56,11 @@
 
   <!-- === SECTION: WRITING === -->
   <div class="max-w-5xl mx-auto px-4">
-    <h3
+    <h2
       class="font-roman text-2xl text-polished-silver mb-6 border-b border-rune-blue/30 pb-2 inline-block"
     >
       Writing
-    </h3>
+    </h2>
 
     @for (group of articleYears(); track group.year) {
       <app-year-section [year]="group.year" [count]="group.items.length" [startOpen]="$first">
@@ -83,11 +83,11 @@
                   rel="noopener noreferrer"
                   class="block after:absolute after:inset-0"
                 >
-                  <h4
+                  <h3
                     class="text-base md:text-lg text-polished-silver font-bold group-hover:text-rune-blue transition-colors underline decoration-transparent group-hover:decoration-rune-blue/50 underline-offset-4"
                   >
                     {{ article.title }}
-                  </h4>
+                  </h3>
                 </a>
                 <div class="flex flex-wrap items-center gap-3 mt-1 text-xs text-chainmail">
                   <span
@@ -123,11 +123,11 @@
 
   <!-- === SECTION: EVENTS TIMELINE === -->
   <div class="max-w-5xl mx-auto px-4">
-    <h3
+    <h2
       class="font-roman text-2xl text-polished-silver mb-6 border-b border-rune-blue/30 pb-2 inline-block"
     >
       Events
-    </h3>
+    </h2>
 
     @for (group of eventYears(); track group.year) {
       <app-year-section [year]="group.year" [count]="group.items.length" [startOpen]="$first">
@@ -152,9 +152,9 @@
                 <div
                   class="bg-armor-plate/40 border-l-2 border-transparent group-hover:border-rune-blue p-4 rounded-r transition-colors hover:bg-armor-plate/60"
                 >
-                  <h4 class="font-roman text-lg text-polished-silver leading-tight">
+                  <h3 class="font-roman text-lg text-polished-silver leading-tight">
                     {{ event.title }}
-                  </h4>
+                  </h3>
                   <div class="text-xs text-chainmail uppercase tracking-wider mt-1 mb-2 font-bold">
                     {{ event.location }}
                   </div>

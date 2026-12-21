@@ -1,6 +1,19 @@
+<a
+  href="#content"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:px-4 focus:py-3 focus:bg-armor-plate focus:text-rune-blue focus:rounded font-tech text-sm"
+  (click)="$event.preventDefault(); main.focus()"
+>
+  Skip to content
+</a>
+
 <app-navbar></app-navbar>
 
-<main class="min-h-screen container mx-auto px-4 py-8">
+<main
+  #main
+  id="content"
+  tabindex="-1"
+  class="min-h-screen container mx-auto px-4 py-8 outline-none"
+>
   <router-outlet></router-outlet>
 </main>
 

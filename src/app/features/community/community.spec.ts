@@ -36,7 +36,7 @@ async function render(publications: Publication[]): Promise<HTMLElement> {
 describe('Community publications', () => {
   it('renders nothing when there are no publications', async () => {
     const page = await render([]);
-    const headings = [...page.querySelectorAll('h3')].map((h) => h.textContent?.trim());
+    const headings = [...page.querySelectorAll('h2')].map((h) => h.textContent?.trim());
     expect(headings).toEqual(['Talks & Mentorship', 'Writing', 'Events']);
   });
 

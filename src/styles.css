@@ -44,6 +44,25 @@ body {
   font-family: var(--font-modern);
 }
 
+/* KEYBOARD FOCUS */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-rune-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
 /* NO JAVASCRIPT */
 @media (scripting: none) {
   [class*='grid-rows-[0fr]'] {

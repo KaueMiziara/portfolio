@@ -36,7 +36,7 @@
   background: linear-gradient(135deg, #facc15, #a16207);
   filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.4));
 }
-.gold-variant h3 {
+.gold-variant h2 {
   @apply text-yellow-100 group-hover:text-yellow-400;
 }
 .gold-variant .card-icon {
