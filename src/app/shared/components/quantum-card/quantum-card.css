@@ -1,5 +1,8 @@
-@import 'tailwindcss';
-@import '../../../../styles.css';
+@reference '../../../../styles.css';
+
+:host {
+  @apply font-sans;
+}
 
 @theme {
   --shield-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), 50% 100%, 0 calc(100% - 30px));

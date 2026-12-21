@@ -1,5 +1,8 @@
-@import 'tailwindcss';
 @reference '../../../../styles.css';
+
+:host {
+  @apply font-sans;
+}
 
 @layer utilities {
   .separator {
