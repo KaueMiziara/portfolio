@@ -1,4 +1,5 @@
-import { DOCUMENT, inject, Injectable } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import { DOCUMENT, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
@@ -9,6 +10,7 @@ export class SeoTitleStrategy extends TitleStrategy {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
+  private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
 
   override updateTitle(snapshot: RouterStateSnapshot) {
     let route = snapshot.root;
@@ -53,8 +55,12 @@ export class SeoTitleStrategy extends TitleStrategy {
   }
 
   private setStructuredData(data: object | undefined) {
-    this.document.head.querySelector('script[type="application/ld+json"]')?.remove();
-    if (!data) return;
+    const existing = this.document.head.querySelector('script[type="application/ld+json"]');
+    if (!data) {
+      existing?.remove();
+      return;
+    }
+    if (existing || !this.isServer) return;
 
     const script = this.document.createElement('script');
     script.setAttribute('type', 'application/ld+json');

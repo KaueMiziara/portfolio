@@ -1,3 +1,4 @@
+import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -25,9 +26,13 @@ describe('SeoTitleStrategy', () => {
     expect(head('link[rel="canonical"]', 'href')).toBeUndefined();
   });
 
-  it('adds the structured data on the home page only', async () => {
+  it('adds the structured data on the prerendered home page only', async () => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes), { provide: TitleStrategy, useClass: SeoTitleStrategy }],
+      providers: [
+        provideRouter(routes),
+        { provide: TitleStrategy, useClass: SeoTitleStrategy },
+        { provide: PLATFORM_ID, useValue: 'server' },
+      ],
     });
     const scripts = () => document.head.querySelectorAll('script[type="application/ld+json"]');
 

@@ -38,6 +38,11 @@ testem.log
 /typings
 __screenshots__/
 
+# Secrets
+.env*
+*.pem
+.vercel
+
 # System files
 .DS_Store
 Thumbs.db
