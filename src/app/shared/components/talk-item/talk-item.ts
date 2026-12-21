@@ -6,6 +6,7 @@ let nextId = 0;
 @Component({
   selector: 'app-talk-item',
   templateUrl: './talk-item.html',
+  styleUrl: './talk-item.css',
 })
 export class TalkItem {
   data = input.required<Project>();

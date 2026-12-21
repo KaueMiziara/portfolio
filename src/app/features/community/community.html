@@ -82,17 +82,22 @@
         <ul class="space-y-4">
           @for (article of group.items; track article.title) {
             <li
-              class="group flex items-start gap-4 p-3 rounded hover:bg-armor-plate/30 transition-colors border border-transparent hover:border-chainmail/10 cursor-pointer"
+              class="group relative flex items-start gap-4 p-3 rounded hover:bg-armor-plate/30 transition-colors border border-transparent hover:border-chainmail/10"
             >
-              <!-- Decorative Dagger -->
+              <!-- Decorative Pilcrow -->
               <div
                 class="font-roman text-chainmail group-hover:text-rune-blue mt-1 transition-colors text-lg"
               >
-                †
+                ¶
               </div>
 
               <div class="flex-1">
-                <a [href]="article.url" target="_blank" rel="noopener noreferrer" class="block">
+                <a
+                  [href]="article.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block after:absolute after:inset-0"
+                >
                   <h4
                     class="text-base md:text-lg text-polished-silver font-bold group-hover:text-rune-blue transition-colors underline decoration-transparent group-hover:decoration-rune-blue/50 underline-offset-4"
                   >
@@ -118,14 +123,12 @@
               </div>
 
               <!-- Arrow Interaction -->
-              <a
-                [href]="article.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-chainmail/50 group-hover:text-rune-blue opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 self-center text-xl"
+              <span
+                class="text-chainmail/50 group-hover:text-rune-blue opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 self-center text-xl pointer-events-none"
+                aria-hidden="true"
               >
                 ->
-              </a>
+              </span>
             </li>
           }
         </ul>

@@ -1,0 +1,31 @@
+.short-tags {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 260ms ease-in-out;
+}
+.short-tags > div {
+  min-height: 0;
+  transition:
+    filter 300ms ease-out 110ms,
+    opacity 230ms ease-out 110ms;
+}
+
+.short-tags.is-dissolved {
+  grid-template-rows: 0fr;
+  transition-delay: 190ms;
+}
+.short-tags.is-dissolved > div {
+  opacity: 0;
+  filter: brightness(1.8) drop-shadow(0 0 8px var(--color-rune-blue)) blur(4px);
+  transition:
+    filter 340ms ease-out,
+    opacity 230ms ease-in 110ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .short-tags,
+  .short-tags > div,
+  .short-tags.is-dissolved > div {
+    transition: none;
+  }
+}

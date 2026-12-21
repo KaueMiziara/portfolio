@@ -3,13 +3,13 @@
   [class]="isOpen() ? 'bg-armor-plate/30 border-chainmail/10' : 'border-transparent'"
   (click)="toggle()"
 >
-  <!-- Decorative Pilcrow -->
+  <!-- Decorative Dagger -->
   <div
     class="font-roman group-hover:text-rune-blue mt-1 transition-colors text-lg"
     [class]="isOpen() ? 'text-rune-blue' : 'text-chainmail'"
     aria-hidden="true"
   >
-    ¶
+    †
   </div>
 
   <div class="flex-1 min-w-0">
@@ -33,20 +33,30 @@
     </div>
 
     <!-- Tags (First 3) -->
-    @if (!isOpen()) {
-      <div class="flex flex-wrap items-center gap-2 mt-2">
-        @for (tag of data().tags.slice(0, 3); track tag) {
-          <span
-            class="px-1.5 py-0.5 bg-void-navy border border-chainmail/20 rounded text-[10px] text-chainmail whitespace-nowrap"
-          >
-            {{ tag }}
-          </span>
-        }
-        @if (data().tags.length > 3) {
-          <span class="text-[10px] text-chainmail opacity-70">+{{ data().tags.length - 3 }}</span>
-        }
+    <div class="short-tags" [class.is-dissolved]="isOpen()" [inert]="isOpen()">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          @for (tag of data().tags.slice(0, 3); track tag) {
+            <span
+              class="px-1.5 py-0.5 bg-void-navy border border-chainmail/20 rounded text-[10px] text-chainmail whitespace-nowrap"
+              [class]="$index === 2 ? 'max-[380px]:hidden' : ''"
+            >
+              {{ tag }}
+            </span>
+          }
+          @if (data().tags.length > 2) {
+            <span class="text-[10px] text-chainmail opacity-70 min-[380px]:hidden"
+              >+{{ data().tags.length - 2 }}</span
+            >
+          }
+          @if (data().tags.length > 3) {
+            <span class="text-[10px] text-chainmail opacity-70 max-[380px]:hidden"
+              >+{{ data().tags.length - 3 }}</span
+            >
+          }
+        </div>
       </div>
-    }
+    </div>
 
     <p class="text-sm text-chainmail/90 leading-relaxed mt-2">
       {{ data().summary }}
