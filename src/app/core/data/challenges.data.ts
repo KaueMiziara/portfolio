@@ -3,7 +3,7 @@ import { Project } from '../models/project.model';
 export const CHALLENGES_DATA: Project[] = [
   {
     id: 'hp-protein-folding',
-    title: 'Quantum Optimization for Protein Folding',
+    title: 'Quantum Optimization for Protein Folding - Qollab',
     type: 'Project',
     status: 'Completed',
     date: 'October 2026',

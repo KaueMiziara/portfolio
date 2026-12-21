@@ -6,7 +6,7 @@ export const RESEARCH_DATA: Project[] = [
     title: 'Quantum Transfer Learning for Dementia Detection',
     type: 'R&D',
     status: 'Active',
-    date: 'Jan 2026 - Present',
+    date: 'January 2026 - Present',
     tags: ['Qiskit', 'PyTorch', 'Hybrid QNN', 'Feature Maps', 'Medical Imaging'],
     summary:
       'Undergraduate research on how quantum feature maps affect hybrid quantum-classical models for dementia detection in MRI scans (OASIS-2), starting from a published model and using a statistical protocol built to tell real effects from seed noise.',
@@ -44,7 +44,7 @@ export const RESEARCH_DATA: Project[] = [
     title: 'HPC for Galaxy Dynamics Simulations',
     type: 'R&D',
     status: 'Completed',
-    date: 'Apr 2022 - Dec 2022',
+    date: 'April 2022 - December 2022',
     tags: ['HPC', 'Linux', 'RAID', 'Python', 'Monte Carlo'],
     summary:
       'Undergraduate research at UNIVAP on the computing infrastructure of an astrophysics group focused on galaxy dynamics: administration of a Linux research cluster and its storage, plus a Monte Carlo training project.',

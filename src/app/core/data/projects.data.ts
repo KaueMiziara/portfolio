@@ -6,7 +6,7 @@ export const PROJECTS_DATA: Project[] = [
     title: 'Observables for Qiskit.jl',
     type: 'Project',
     status: 'Active',
-    date: 'Nov 2026 - Present',
+    date: 'November 2026 - Present',
     tags: ['Julia', 'Qiskit.jl', 'Open Source', 'Observables', 'QAMP'],
     summary:
       'Open-source work to bring observables and expectation values to Qiskit.jl, the Julia interface to Qiskit, as a mentee of the Qiskit Advocate Mentorship Program (QAMP) 2026.',
@@ -61,7 +61,7 @@ export const PROJECTS_DATA: Project[] = [
     title: 'Quantum Portfolio Optimization',
     type: 'Project',
     status: 'On-hold',
-    date: 'Apr 2024 - Dec 2026',
+    date: 'April 2024 - May 2025',
     tags: ['Qiskit', 'VQE', 'QUBO', 'Dimod', 'Finance'],
     summary:
       'Portfolio selection on ten stocks from the Brazilian stock exchange (B3), formulated as a QUBO and solved with VQE, to be benchmarked against a brute-force classical baseline.',
@@ -166,7 +166,7 @@ export const PROJECTS_DATA: Project[] = [
     title: 'AR Topographic Sandbox',
     type: 'Project',
     status: 'Completed',
-    date: '2022',
+    date: 'May 2022 - September 2022',
     tags: ['Augmented Reality', 'Simulation', 'Kinect', 'Linux'],
     summary:
       'Installation, calibration and configuration of augmented reality sandboxes for a project with Cemaden, Brazil\u2019s national center for natural disaster monitoring: a Kinect depth sensor scans the sand and a projector overlays a live topographic simulation, tuned to run on a low-end GPU.',
