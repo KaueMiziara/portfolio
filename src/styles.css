@@ -44,6 +44,20 @@ body {
   font-family: var(--font-modern);
 }
 
+/* NO JAVASCRIPT */
+@media (scripting: none) {
+  [class*='grid-rows-[0fr]'] {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+  }
+
+  .short-tags,
+  .card-arrow,
+  app-expandable-item button {
+    display: none !important;
+  }
+}
+
 /* GLOBAL SCROLLBAR STYLING */
 /* Firefox */
 * {

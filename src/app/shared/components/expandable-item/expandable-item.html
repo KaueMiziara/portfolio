@@ -87,9 +87,8 @@
     <!-- Details -->
     <div
       [id]="panelId"
-      class="grid transition-[grid-template-rows] duration-500 ease-in-out"
-      [class]="isOpen() ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
-      [inert]="!isOpen()"
+      class="grid transition-[grid-template-rows,visibility] duration-500 ease-in-out"
+      [class]="isOpen() ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] invisible'"
     >
       <div class="overflow-hidden">
         <div
