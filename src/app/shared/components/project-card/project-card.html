@@ -19,13 +19,21 @@
       @for (tag of data().tags.slice(0, 3); track tag) {
         <span
           class="px-1.5 py-0.5 bg-void-navy border border-chainmail/20 rounded text-[10px] text-chainmail whitespace-nowrap"
+          [class]="$index === 2 ? 'max-[380px]:hidden' : ''"
         >
           {{ tag }}
         </span>
       }
 
+      @if (data().tags.length > 2) {
+        <span class="text-[10px] text-chainmail opacity-70 min-[380px]:hidden"
+          >+{{ data().tags.length - 2 }}</span
+        >
+      }
       @if (data().tags.length > 3) {
-        <span class="text-[10px] text-chainmail opacity-70"> +{{ data().tags.length - 3 }} </span>
+        <span class="text-[10px] text-chainmail opacity-70 max-[380px]:hidden"
+          >+{{ data().tags.length - 3 }}</span
+        >
       }
     </div>
 
