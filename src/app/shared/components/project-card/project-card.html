@@ -11,7 +11,11 @@
           [class.text-chainmail]="data().status === 'Planned'"
           [class.text-yellow-500]="data().status === 'Winner'"
         >
-          {{ data().status }}
+          @if (data().placement) {
+            ♛ {{ data().placement }}
+          } @else {
+            {{ data().status }}
+          }
         </span>
         <span class="text-chainmail/40 text-xs">|</span>
       }
@@ -44,7 +48,8 @@
         <div class="flex flex-wrap gap-1 mb-3">
           @for (tag of data().tags; track tag) {
             <span
-              class="px-2 py-1 bg-void-navy border border-rune-blue/20 rounded text-xs text-chainmail/80 whitespace-nowrap"
+              class="px-2 py-1 bg-void-navy border rounded text-xs text-chainmail/80 whitespace-nowrap"
+              [class]="variant() === 'gold' ? 'border-yellow-400/20' : 'border-rune-blue/20'"
             >
               {{ tag }}
             </span>
@@ -64,7 +69,9 @@
             [href]="data().link?.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 text-rune-blue hover:text-white transition-colors text-xs uppercase tracking-wider font-bold group/link"
+            class="inline-flex items-center gap-2 hover:text-white transition-colors text-xs uppercase tracking-wider font-bold group/link"
+            [class.text-rune-blue]="variant() === 'default'"
+            [class.text-yellow-400]="variant() === 'gold'"
           >
             {{ data().link?.text }}
             <span class="transition-transform group-hover/link:translate-x-1">→</span>

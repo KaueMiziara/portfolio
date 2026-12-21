@@ -41,10 +41,11 @@ export const CHALLENGES_DATA: Project[] = [
     title: 'Mining Logistics - Quantum Quipu',
     type: 'Challenge',
     status: 'Winner',
+    placement: '3rd place',
     date: 'December 2025',
     tags: ['Qiskit', 'VQE', 'Optimization', 'QUBO', 'Logistics'],
     summary:
-      '3rd place. Fleet routing for an open-pit mine, formulated as a TSP/QUBO and solved with VQE in Qiskit on a 4-location example (16 qubits), for the Quantum Quipu hackathon.',
+      'Fleet routing for an open-pit mine, formulated as a TSP/QUBO and solved with VQE in Qiskit on a 4-location example (16 qubits), for the Quantum Quipu hackathon.',
     details: `
       <p><strong>Challenge:</strong> Route a mining fleet to minimize fuel consumption in a realistic open-pit environment, governed by Euclidean geometry and changing road conditions.</p>
 
@@ -73,10 +74,11 @@ export const CHALLENGES_DATA: Project[] = [
     title: 'BB84 Protocol - Qiskit Fall Fest',
     type: 'Challenge',
     status: 'Winner',
+    placement: '1st place',
     date: 'November 2025',
     tags: ['Qiskit', 'BB84', 'QKD', 'Cryptography', 'Education'],
     summary:
-      '1st place. A didactic Qiskit demonstration of the BB84 quantum key distribution protocol, built for the Qiskit Fall Fest hackathon at UFABC.',
+      'A didactic Qiskit demonstration of the BB84 quantum key distribution protocol, built for the Qiskit Fall Fest hackathon at UFABC.',
     details: `
       <p><strong>Challenge:</strong> At the Qiskit Fall Fest hackathon (UFABC edition), teams had to explain a quantum computing concept in a didactic and accessible way.</p>
 

@@ -39,3 +39,12 @@
 .gold-variant h3 {
   @apply text-yellow-100 group-hover:text-yellow-400;
 }
+.gold-variant .card-icon {
+  @apply group-hover:text-yellow-400;
+}
+.gold-variant .card-arrow {
+  @apply group-hover:text-yellow-400/50;
+}
+.gold-variant .card-divider {
+  @apply via-yellow-400/50;
+}

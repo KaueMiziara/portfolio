@@ -17,7 +17,7 @@
           {{ title() }}
         </h3>
         <div
-          class="font-roman text-2xl text-chainmail group-hover:text-rune-blue transition-colors drop-shadow-md"
+          class="card-icon font-roman text-2xl text-chainmail group-hover:text-rune-blue transition-colors drop-shadow-md"
         >
           {{ icon() }}
         </div>
@@ -33,7 +33,7 @@
       >
         <div class="overflow-hidden">
           <div
-            class="h-px w-full bg-gradient-to-r from-transparent via-rune-blue/50 to-transparent my-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            class="card-divider h-px w-full bg-gradient-to-r from-transparent via-rune-blue/50 to-transparent my-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           ></div>
           <div class="text-sm text-chainmail/90">
             <ng-content select="[details]"></ng-content>
@@ -43,7 +43,7 @@
     </div>
 
     <div
-      class="absolute bottom-2 left-1/2 -translate-x-1/2 text-chainmail/20 group-hover:text-rune-blue/50 transition-colors text-xs"
+      class="card-arrow absolute bottom-2 left-1/2 -translate-x-1/2 text-chainmail/20 group-hover:text-rune-blue/50 transition-colors text-xs"
     >
       ▼
     </div>
