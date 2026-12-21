@@ -9,7 +9,6 @@ const STATUS_COLORS: Record<Status, string> = {
   Winner: 'text-yellow-500',
 };
 
-/** Other labels (e.g. "Podcast") have no color of their own and inherit the card's. */
 export function statusColor(status: string): string {
   return STATUS_COLORS[status as Status] ?? '';
 }
