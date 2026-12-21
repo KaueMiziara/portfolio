@@ -44,82 +44,34 @@
     <!-- CARD: ARSENAL -->
     <app-quantum-card title="Skillset" [attr.title]="null" icon="⚔">
       <div class="flex flex-wrap gap-2 mb-2">
-        <span class="tag-pill text-polished-silver border-rune-blue/30">Python</span>
-        <span class="tag-pill text-polished-silver border-rune-blue/30">PyTorch</span>
-        <span class="tag-pill text-polished-silver border-rune-blue/30">Qiskit</span>
-        <span class="tag-pill text-polished-silver border-rune-blue/30">PennyLane</span>
-        <span class="tag-pill text-polished-silver border-rune-blue/30">Julia</span>
-        <span class="text-xs text-chainmail self-center ml-1">+28 more</span>
+        @for (skill of highlightedSkills; track skill) {
+          <span class="tag-pill text-polished-silver border-rune-blue/30">{{ skill }}</span>
+        }
+        <span class="text-xs text-chainmail self-center ml-1">+{{ otherSkillsCount }} more</span>
       </div>
 
       <div details>
         <div class="max-h-48 overflow-y-auto pr-2 custom-scrollbar space-y-4 mt-2">
-          <div>
-            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
-              Quantum Computing
-            </h4>
-            <div class="flex flex-wrap gap-2">
-              <span class="tag-pill text-polished-silver border-rune-blue/30">Qiskit</span>
-              <span class="tag-pill text-polished-silver border-rune-blue/30">PennyLane</span>
-              <span class="tag-pill">Yao.jl</span>
-              <span class="tag-pill">Dimod</span>
-              <span class="tag-pill">VQE</span>
-              <span class="tag-pill">QAOA</span>
+          @for (group of skillGroups; track group.name) {
+            <div>
+              <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
+                {{ group.name }}
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                @for (skill of group.skills; track skill) {
+                  <span
+                    class="tag-pill"
+                    [class]="
+                      highlightedSkills.includes(skill)
+                        ? 'text-polished-silver border-rune-blue/30'
+                        : ''
+                    "
+                    >{{ skill }}</span
+                  >
+                }
+              </div>
             </div>
-          </div>
-          <div>
-            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
-              Machine Learning &amp; Data
-            </h4>
-            <div class="flex flex-wrap gap-2">
-              <span class="tag-pill text-polished-silver border-rune-blue/30">Python</span>
-              <span class="tag-pill">R</span>
-              <span class="tag-pill">SQL</span>
-              <span class="tag-pill text-polished-silver border-rune-blue/30">PyTorch</span>
-              <span class="tag-pill">NumPy</span>
-              <span class="tag-pill">Pandas</span>
-              <span class="tag-pill">PostgreSQL</span>
-              <span class="tag-pill">Statistical Testing</span>
-            </div>
-          </div>
-          <div>
-            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
-              Optimization
-            </h4>
-            <div class="flex flex-wrap gap-2">
-              <span class="tag-pill">JuMP</span>
-              <span class="tag-pill">HiGHS</span>
-              <span class="tag-pill">OR-Tools (CP-SAT)</span>
-              <span class="tag-pill">QUBO</span>
-              <span class="tag-pill">MILP</span>
-              <span class="tag-pill">Simulated Annealing</span>
-            </div>
-          </div>
-          <div>
-            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">
-              Scientific Computing
-            </h4>
-            <div class="flex flex-wrap gap-2">
-              <span class="tag-pill text-polished-silver border-rune-blue/30">Julia</span>
-              <span class="tag-pill">C/C++</span>
-              <span class="tag-pill">Linux</span>
-              <span class="tag-pill">HPC</span>
-              <span class="tag-pill">Monte Carlo Methods</span>
-              <span class="tag-pill">Numerical Simulation</span>
-            </div>
-          </div>
-          <div>
-            <h4 class="text-xs font-tech text-rune-blue uppercase tracking-wider mb-2">Software</h4>
-            <div class="flex flex-wrap gap-2">
-              <span class="tag-pill">Go</span>
-              <span class="tag-pill">Rust</span>
-              <span class="tag-pill">Java</span>
-              <span class="tag-pill">Kotlin</span>
-              <span class="tag-pill">C#</span>
-              <span class="tag-pill">Docker</span>
-              <span class="tag-pill">AWS / Azure</span>
-            </div>
-          </div>
+          }
         </div>
       </div>
     </app-quantum-card>
