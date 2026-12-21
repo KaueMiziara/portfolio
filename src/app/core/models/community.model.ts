@@ -13,3 +13,16 @@ export interface Article {
   date?: string;
   summary?: string;
 }
+
+export interface Publication {
+  title: string;
+  authors: string[];
+  venue: string;
+  year: number;
+  status: 'published' | 'preprint' | 'in-preparation';
+  summary: string;
+  keywords: string[];
+  abstract?: string;
+  doi?: string;
+  url?: string;
+}

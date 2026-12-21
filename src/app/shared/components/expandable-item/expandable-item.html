@@ -3,13 +3,13 @@
   [class]="isOpen() ? 'bg-armor-plate/30 border-chainmail/10' : 'border-transparent'"
   (click)="toggle()"
 >
-  <!-- Decorative Dagger -->
+  <!-- Decorative Symbol -->
   <div
     class="font-roman group-hover:text-rune-blue mt-1 transition-colors text-lg"
     [class]="isOpen() ? 'text-rune-blue' : 'text-chainmail'"
     aria-hidden="true"
   >
-    †
+    {{ symbol() }}
   </div>
 
   <div class="flex-1 min-w-0">
@@ -20,7 +20,7 @@
       {{ data().title }}
     </h4>
 
-    <!-- Label | Date -->
+    <!-- Label | Date | Venue -->
     <div class="flex flex-wrap items-center gap-3 mt-1 text-xs text-chainmail">
       <span
         class="bg-void-navy px-2 py-0.5 rounded border border-chainmail/20 uppercase tracking-wide"
@@ -30,7 +30,15 @@
       @if (data().date) {
         <span class="font-tech text-rune-blue">{{ data().date }}</span>
       }
+      @if (data().venue) {
+        <span>{{ data().venue }}</span>
+      }
     </div>
+
+    <!-- Authors -->
+    @if (data().authors) {
+      <div class="mt-2 text-xs text-polished-silver/80">{{ data().authors }}</div>
+    }
 
     <!-- Tags (First 3) -->
     <div class="short-tags" [class.is-dissolved]="isOpen()" [inert]="isOpen()">
