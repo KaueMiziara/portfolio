@@ -8,10 +8,10 @@ export interface ProjectLink {
   url: string;
 }
 
-export interface Project {
+export interface Project<T extends ProjectType = ProjectType> {
   id: string;
   title: string;
-  type: ProjectType;
+  type: T;
   status: Status | string;
   summary: string;
   tags: string[];

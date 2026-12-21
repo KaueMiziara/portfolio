@@ -1,6 +1,6 @@
 import { Project } from '../models/project.model';
 
-export const RESEARCH_DATA: Project[] = [
+export const RESEARCH_DATA: Project<'R&D'>[] = [
   {
     id: 'qml-dementia-detection',
     title: 'Quantum Transfer Learning for Dementia Detection',

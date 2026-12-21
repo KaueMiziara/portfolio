@@ -1,6 +1,6 @@
 import { Project } from '../models/project.model';
 
-export const PROJECTS_DATA: Project[] = [
+export const PROJECTS_DATA: Project<'Project'>[] = [
   {
     id: 'qamp-qiskit-jl-observables',
     title: 'Observables for Qiskit.jl',

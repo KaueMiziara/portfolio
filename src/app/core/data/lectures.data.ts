@@ -1,6 +1,6 @@
 import { Project } from '../models/project.model';
 
-export const LECTURES_DATA: Project[] = [
+export const LECTURES_DATA: Project<'Lecture'>[] = [
   {
     id: 'capstone-defense-panel',
     title: 'Capstone Defense Panel',

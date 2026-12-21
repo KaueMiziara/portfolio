@@ -1,6 +1,6 @@
 import { Project } from '../models/project.model';
 
-export const CHALLENGES_DATA: Project[] = [
+export const CHALLENGES_DATA: Project<'Challenge' | 'Project'>[] = [
   {
     id: 'hp-protein-folding',
     title: 'Quantum Optimization for Protein Folding - Qollab',
