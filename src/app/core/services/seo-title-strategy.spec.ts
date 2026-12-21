@@ -24,4 +24,18 @@ describe('SeoTitleStrategy', () => {
     expect(head('meta[name="description"]', 'content')).toBeUndefined();
     expect(head('link[rel="canonical"]', 'href')).toBeUndefined();
   });
+
+  it('adds the structured data on the home page only', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), { provide: TitleStrategy, useClass: SeoTitleStrategy }],
+    });
+    const scripts = () => document.head.querySelectorAll('script[type="application/ld+json"]');
+
+    const harness = await RouterTestingHarness.create('/');
+    expect(scripts().length).toBe(1);
+    expect(JSON.parse(scripts()[0].textContent ?? '')['@type']).toBe('Person');
+
+    await harness.navigateByUrl('/projects');
+    expect(scripts().length).toBe(0);
+  });
 });

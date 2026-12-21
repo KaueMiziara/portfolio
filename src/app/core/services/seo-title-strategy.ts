@@ -27,6 +27,7 @@ export class SeoTitleStrategy extends TitleStrategy {
     this.setTag('name', 'twitter:title', title);
     this.setTag('name', 'twitter:description', description);
     this.setCanonical(url);
+    this.setStructuredData(route.data['structuredData']);
   }
 
   private setTag(attribute: 'name' | 'property', key: string, content: string | undefined) {
@@ -49,5 +50,15 @@ export class SeoTitleStrategy extends TitleStrategy {
       this.document.head.appendChild(link);
     }
     link.setAttribute('href', url);
+  }
+
+  private setStructuredData(data: object | undefined) {
+    this.document.head.querySelector('script[type="application/ld+json"]')?.remove();
+    if (!data) return;
+
+    const script = this.document.createElement('script');
+    script.setAttribute('type', 'application/ld+json');
+    script.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+    this.document.head.appendChild(script);
   }
 }

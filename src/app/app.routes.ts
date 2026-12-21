@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { PERSON } from './core/data/person.data';
 import { About } from './features/about/about';
 
 export const routes: Routes = [
@@ -8,6 +9,7 @@ export const routes: Routes = [
     data: {
       description:
         'Quantum Software Developer working on variational algorithms and hybrid quantum-classical models. Skills, certifications, languages and education.',
+      structuredData: PERSON,
     },
     component: About,
   },
