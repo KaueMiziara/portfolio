@@ -28,4 +28,16 @@ export const routes: Routes = [
       return import('./features/community/community').then((m) => m.Community);
     },
   },
+  {
+    path: '404',
+    async loadComponent() {
+      return import('./features/not-found/not-found').then((m) => m.NotFound);
+    },
+  },
+  {
+    path: '**',
+    async loadComponent() {
+      return import('./features/not-found/not-found').then((m) => m.NotFound);
+    },
+  },
 ];
