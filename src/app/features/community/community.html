@@ -56,11 +56,17 @@
       Talks &amp; Mentorship
     </h3>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-      @for (lecture of lectures(); track lecture.id) {
-        <app-project-card [data]="lecture"></app-project-card>
-      }
-    </div>
+    @for (group of lectureYears(); track group.year) {
+      <app-year-section [year]="group.year" [count]="group.items.length" [startOpen]="$first">
+        <ul class="space-y-4">
+          @for (lecture of group.items; track lecture.id) {
+            <li>
+              <app-talk-item [data]="lecture"></app-talk-item>
+            </li>
+          }
+        </ul>
+      </app-year-section>
+    }
   </div>
 
   <!-- === SECTION: WRITING === -->
