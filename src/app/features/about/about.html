@@ -3,11 +3,11 @@
   <div class="hero">
     <h1>Kauê Miziara</h1>
     <div class="hero-subtitle">
-      <div class="md:hidden flex flex-col gap-2">
+      <div class="lg:hidden flex flex-col gap-2">
         <span>&lang; Quantum Computing &rang;</span>
         <span>&lang; Machine Learning &rang;</span>
       </div>
-      <div class="hidden md:block">
+      <div class="hidden lg:block">
         &lang; Quantum Computing <span class="text-chainmail mx-2">|</span> &dagger;
         <span class="text-chainmail mx-2">|</span> Machine Learning &rang;
       </div>
@@ -94,8 +94,8 @@
       <!-- Count hint -->
       <div class="text-xs text-chainmail italic">
         + {{ allCerts().length - highlightedCerts().length }} other certificates
-        <span class="hidden md:inline">(Hover to view)</span>
-        <span class="md:hidden">(Tap to view)</span>
+        <span class="hidden [@media(hover:hover)]:inline">(Hover to view)</span>
+        <span class="[@media(hover:hover)]:hidden">(Tap to view)</span>
       </div>
 
       <!-- Details: Full Scrollable List -->

@@ -76,7 +76,7 @@
         [href]="link.url"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 mt-2 text-rune-blue hover:text-white transition-colors text-xs uppercase tracking-wider font-bold group/link"
+        class="relative inline-flex items-center gap-2 mt-2 text-rune-blue hover:text-white transition-colors text-xs uppercase tracking-wider font-bold group/link pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-3.5"
         (click)="$event.stopPropagation()"
       >
         {{ link.text }}
