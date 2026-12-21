@@ -71,60 +71,62 @@
       Writing
     </h3>
 
-    <!-- Scroll Container -->
-    <div class="max-h-[420px] overflow-y-auto pr-2">
-      <ul class="space-y-4">
-        @for (article of articles(); track article.title) {
-          <li
-            class="group flex items-start gap-4 p-3 rounded hover:bg-armor-plate/30 transition-colors border border-transparent hover:border-chainmail/10 cursor-pointer"
-          >
-            <!-- Decorative Dagger -->
-            <div
-              class="font-roman text-chainmail group-hover:text-rune-blue mt-1 transition-colors text-lg"
+    @for (group of articleYears(); track group.year) {
+      <app-year-section [year]="group.year" [count]="group.items.length" [startOpen]="$first">
+        <ul class="space-y-4">
+          @for (article of group.items; track article.title) {
+            <li
+              class="group flex items-start gap-4 p-3 rounded hover:bg-armor-plate/30 transition-colors border border-transparent hover:border-chainmail/10 cursor-pointer"
             >
-              †
-            </div>
-
-            <div class="flex-1">
-              <a [href]="article.url" target="_blank" rel="noopener noreferrer" class="block">
-                <h4
-                  class="text-base md:text-lg text-polished-silver font-bold group-hover:text-rune-blue transition-colors underline decoration-transparent group-hover:decoration-rune-blue/50 underline-offset-4"
-                >
-                  {{ article.title }}
-                </h4>
-              </a>
-              <div class="flex flex-wrap items-center gap-3 mt-1 text-xs text-chainmail">
-                <span
-                  class="bg-void-navy px-2 py-0.5 rounded border border-chainmail/20 uppercase tracking-wide"
-                >
-                  {{ article.platform }}
-                </span>
-                @if (article.date) {
-                  <span class="font-tech text-rune-blue">{{ article.date }}</span>
-                }
-                <span>{{ article.readTime }}</span>
+              <!-- Decorative Dagger -->
+              <div
+                class="font-roman text-chainmail group-hover:text-rune-blue mt-1 transition-colors text-lg"
+              >
+                †
               </div>
-              @if (article.summary) {
-                <p class="text-sm text-chainmail/90 leading-relaxed mt-2">
-                  {{ article.summary }}
-                </p>
-              }
-            </div>
 
-            <!-- Arrow Interaction -->
-            <a
-              [href]="article.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-chainmail/50 group-hover:text-rune-blue opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 self-center text-xl"
-            >
-              ->
-            </a>
-          </li>
-        }
-      </ul>
-    </div>
+              <div class="flex-1">
+                <a [href]="article.url" target="_blank" rel="noopener noreferrer" class="block">
+                  <h4
+                    class="text-base md:text-lg text-polished-silver font-bold group-hover:text-rune-blue transition-colors underline decoration-transparent group-hover:decoration-rune-blue/50 underline-offset-4"
+                  >
+                    {{ article.title }}
+                  </h4>
+                </a>
+                <div class="flex flex-wrap items-center gap-3 mt-1 text-xs text-chainmail">
+                  <span
+                    class="bg-void-navy px-2 py-0.5 rounded border border-chainmail/20 uppercase tracking-wide"
+                  >
+                    {{ article.platform }}
+                  </span>
+                  @if (article.date) {
+                    <span class="font-tech text-rune-blue">{{ article.date }}</span>
+                  }
+                  <span>{{ article.readTime }}</span>
+                </div>
+                @if (article.summary) {
+                  <p class="text-sm text-chainmail/90 leading-relaxed mt-2">
+                    {{ article.summary }}
+                  </p>
+                }
+              </div>
+
+              <!-- Arrow Interaction -->
+              <a
+                [href]="article.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-chainmail/50 group-hover:text-rune-blue opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 self-center text-xl"
+              >
+                ->
+              </a>
+            </li>
+          }
+        </ul>
+      </app-year-section>
+    }
   </div>
+
   <!-- === SECTION: EVENTS TIMELINE === -->
   <div class="max-w-5xl mx-auto px-4">
     <h3
@@ -133,45 +135,46 @@
       Events
     </h3>
 
-    <!-- Scroll Container -->
-    <div class="max-h-[500px] overflow-y-auto pr-4">
-      <div class="relative">
-        <!-- The Vertical Timeline Line -->
-        <div class="absolute left-[7px] top-2 bottom-0 w-0.5 bg-chainmail/20"></div>
+    @for (group of eventYears(); track group.year) {
+      <app-year-section [year]="group.year" [count]="group.items.length" [startOpen]="$first">
+        <div class="relative">
+          <!-- The Vertical Timeline Line -->
+          <div class="absolute left-[7px] top-2 bottom-0 w-0.5 bg-chainmail/20"></div>
 
-        <div class="space-y-8 pl-8">
-          @for (event of events(); track event.title) {
-            <div class="relative group">
-              <!-- Timeline Dot -->
-              <div
-                class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full border-2 border-chainmail bg-void-navy group-hover:border-rune-blue group-hover:bg-rune-blue transition-colors z-10"
-              ></div>
+          <div class="space-y-8 pl-8">
+            @for (event of group.items; track event.title) {
+              <div class="relative group">
+                <!-- Timeline Dot -->
+                <div
+                  class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full border-2 border-chainmail bg-void-navy group-hover:border-rune-blue group-hover:bg-rune-blue transition-colors z-10"
+                ></div>
 
-              <!-- Date Label -->
-              <div class="font-tech text-xs text-rune-blue mb-1">
-                {{ event.date }}
-              </div>
-
-              <!-- Event Content Card -->
-              <div
-                class="bg-armor-plate/40 border-l-2 border-transparent group-hover:border-rune-blue p-4 rounded-r transition-colors hover:bg-armor-plate/60"
-              >
-                <h4 class="font-roman text-lg text-polished-silver leading-tight">
-                  {{ event.title }}
-                </h4>
-                <div class="text-xs text-chainmail uppercase tracking-wider mt-1 mb-2 font-bold">
-                  {{ event.location }}
+                <!-- Date Label -->
+                <div class="font-tech text-xs text-rune-blue mb-1">
+                  {{ event.date }}
                 </div>
-                @if (event.description) {
-                  <p class="text-sm text-chainmail/90 leading-relaxed">
-                    {{ event.description }}
-                  </p>
-                }
+
+                <!-- Event Content Card -->
+                <div
+                  class="bg-armor-plate/40 border-l-2 border-transparent group-hover:border-rune-blue p-4 rounded-r transition-colors hover:bg-armor-plate/60"
+                >
+                  <h4 class="font-roman text-lg text-polished-silver leading-tight">
+                    {{ event.title }}
+                  </h4>
+                  <div class="text-xs text-chainmail uppercase tracking-wider mt-1 mb-2 font-bold">
+                    {{ event.location }}
+                  </div>
+                  @if (event.description) {
+                    <p class="text-sm text-chainmail/90 leading-relaxed">
+                      {{ event.description }}
+                    </p>
+                  }
+                </div>
               </div>
-            </div>
-          }
+            }
+          </div>
         </div>
-      </div>
-    </div>
+      </app-year-section>
+    }
   </div>
 </section>

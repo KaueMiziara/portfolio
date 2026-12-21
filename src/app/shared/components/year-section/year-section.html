@@ -1,0 +1,48 @@
+<button
+  type="button"
+  class="group/year flex items-center gap-3 w-full min-h-11 cursor-pointer text-left"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="panelId"
+  (click)="toggle()"
+>
+  <span
+    class="text-xs transition-colors duration-300 group-hover/year:text-rune-blue"
+    [class]="isOpen() ? 'text-rune-blue' : 'text-chainmail/40'"
+    aria-hidden="true"
+    >♦</span
+  >
+  <span
+    class="font-roman text-xl tracking-widest transition-all duration-300 group-hover/year:text-rune-blue"
+    [class]="
+      isOpen()
+        ? 'text-polished-silver drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]'
+        : 'text-chainmail'
+    "
+    >{{ year() }}</span
+  >
+  <span class="font-tech text-xs text-chainmail/70">&lang; {{ count() }} &rang;</span>
+  <span
+    class="flex-1 h-px bg-gradient-to-r to-transparent transition-colors duration-300 group-hover/year:from-rune-blue/60"
+    [class]="isOpen() ? 'from-rune-blue/60' : 'from-chainmail/30'"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="text-xs transition-all duration-300 group-hover/year:text-rune-blue"
+    [class]="isOpen() ? 'rotate-180 text-rune-blue' : 'text-chainmail/40'"
+    aria-hidden="true"
+    >▼</span
+  >
+</button>
+
+<div
+  [id]="panelId"
+  class="grid transition-[grid-template-rows] duration-500 ease-in-out"
+  [class]="isOpen() ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  [inert]="!isOpen()"
+>
+  <div class="overflow-hidden">
+    <div class="pt-4 pb-6">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>
