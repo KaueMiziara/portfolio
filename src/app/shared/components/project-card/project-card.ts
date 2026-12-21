@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { QuantumCard } from '../quantum-card/quantum-card';
 import { Project } from '../../../core/models/project.model';
+import { statusColor } from '../../../core/models/status';
 
 @Component({
   selector: 'app-project-card',
@@ -25,6 +26,8 @@ export class ProjectCard {
         return '§';
     }
   });
+
+  statusColor = computed(() => statusColor(this.data().status));
 
   variant = computed(() => (this.data().status === 'Winner' ? 'gold' : 'default'));
 }

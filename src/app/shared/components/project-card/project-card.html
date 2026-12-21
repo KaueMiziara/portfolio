@@ -4,13 +4,8 @@
     <!-- Header Row: Status | Tags -->
     <div class="flex flex-wrap items-center gap-2 mb-1">
       <!-- Status Badge -->
-      @if (data().status && data().status !== 'Completed') {
-        <span
-          class="text-[10px] uppercase font-bold tracking-wider"
-          [class.text-rune-blue]="data().status === 'Active'"
-          [class.text-chainmail]="data().status === 'Planned'"
-          [class.text-yellow-500]="data().status === 'Winner'"
-        >
+      @if (data().status) {
+        <span class="text-[10px] uppercase font-bold tracking-wider" [class]="statusColor()">
           @if (data().placement) {
             ♛ {{ data().placement }}
           } @else {

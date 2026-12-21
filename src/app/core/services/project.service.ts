@@ -4,6 +4,7 @@ import { RESEARCH_DATA } from '../data/research.data';
 import { PROJECTS_DATA } from '../data/projects.data';
 import { CHALLENGES_DATA } from '../data/challenges.data';
 import { LECTURES_DATA } from '../data/lectures.data';
+import { sortProjects } from '../utils/sort-projects';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +13,7 @@ export class ProjectService {
   private research = signal<Project[]>(RESEARCH_DATA);
   readonly researchProjects = this.research.asReadonly();
 
-  private projects = signal<Project[]>(PROJECTS_DATA);
+  private projects = signal<Project[]>(sortProjects(PROJECTS_DATA));
   readonly codingProjects = this.projects.asReadonly();
 
   private challenges = signal<Project[]>(CHALLENGES_DATA);
