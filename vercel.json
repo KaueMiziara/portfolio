@@ -6,6 +6,7 @@
   "outputDirectory": "dist/portfolio/browser",
   "trailingSlash": false,
   "redirects": [{ "source": "/competitions", "destination": "/challenges", "statusCode": 301 }],
+  "rewrites": [{ "source": "/(.*)", "destination": "/404.html", "statusCode": 404 }],
   "headers": [
     {
       "source": "/(.*)",
