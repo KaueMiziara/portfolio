@@ -1,7 +1,7 @@
 import { Publication } from '../models/community.model';
 
 export const PUBLICATIONS_DATA: Publication[] = [
-  // TODO: remove this placeholder before merging to main.
+  // TODO: replace this placeholder, then uncomment the section in community.html.
   {
     title: 'Placeholder title',
     authors: ['Author One', 'Author Two'],
