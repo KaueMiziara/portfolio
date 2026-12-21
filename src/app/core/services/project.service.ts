@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { Project } from '../models/project.model';
 import { RESEARCH_DATA } from '../data/research.data';
 import { PROJECTS_DATA } from '../data/projects.data';
-import { COMPETITIONS_DATA } from '../data/competitions.data';
+import { CHALLENGES_DATA } from '../data/challenges.data';
 import { LECTURES_DATA } from '../data/lectures.data';
 
 @Injectable({
@@ -15,8 +15,8 @@ export class ProjectService {
   private projects = signal<Project[]>(PROJECTS_DATA);
   readonly codingProjects = this.projects.asReadonly();
 
-  private competitions = signal<Project[]>(COMPETITIONS_DATA);
-  readonly competitionProjects = this.competitions.asReadonly();
+  private challenges = signal<Project[]>(CHALLENGES_DATA);
+  readonly challengeProjects = this.challenges.asReadonly();
 
   private lectures = signal<Project[]>(LECTURES_DATA);
   readonly lectureProjects = this.lectures.asReadonly();

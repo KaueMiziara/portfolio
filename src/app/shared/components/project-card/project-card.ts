@@ -15,7 +15,7 @@ export class ProjectCard {
     switch (this.data().type) {
       case 'R&D':
         return '†';
-      case 'Competition':
+      case 'Challenge':
         return '♛';
       case 'Project':
         return '⚔';

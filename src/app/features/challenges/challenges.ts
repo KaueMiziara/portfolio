@@ -3,12 +3,12 @@ import { ProjectCard } from '../../shared/components/project-card/project-card';
 import { ProjectService } from '../../core/services/project.service';
 
 @Component({
-  selector: 'app-competitions',
+  selector: 'app-challenges',
   imports: [ProjectCard],
-  templateUrl: './competitions.html',
-  styleUrl: './competitions.css',
+  templateUrl: './challenges.html',
+  styleUrl: './challenges.css',
 })
-export class Competitions {
+export class Challenges {
   private projectService = inject(ProjectService);
-  projects = this.projectService.competitionProjects;
+  projects = this.projectService.challengeProjects;
 }

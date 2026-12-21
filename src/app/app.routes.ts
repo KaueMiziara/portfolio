@@ -16,11 +16,12 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'competitions',
+    path: 'challenges',
     async loadComponent() {
-      return import('./features/competitions/competitions').then((m) => m.Competitions);
+      return import('./features/challenges/challenges').then((m) => m.Challenges);
     },
   },
+  { path: 'competitions', redirectTo: 'challenges' },
   {
     path: 'community',
     async loadComponent() {

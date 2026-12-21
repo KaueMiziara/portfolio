@@ -1,4 +1,4 @@
-export type ProjectType = 'R&D' | 'Project' | 'Competition' | 'Lecture';
+export type ProjectType = 'R&D' | 'Project' | 'Challenge' | 'Lecture';
 
 export interface ProjectLink {
   text: string;

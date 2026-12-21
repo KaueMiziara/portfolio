@@ -1,10 +1,10 @@
 import { Project } from '../models/project.model';
 
-export const COMPETITIONS_DATA: Project[] = [
+export const CHALLENGES_DATA: Project[] = [
   {
     id: 'quantum-quipu-mining',
     title: 'Mining Logistics - Quantum Quipu',
-    type: 'Competition',
+    type: 'Challenge',
     status: 'Winner',
     date: 'December 2025',
     tags: ['Qiskit', 'VQE', 'Optimization', 'QUBO', 'Logistics'],
@@ -36,7 +36,7 @@ export const COMPETITIONS_DATA: Project[] = [
   {
     id: 'ufabc-qff-hackathon',
     title: 'BB84 Protocol - Qiskit Fall Fest',
-    type: 'Competition',
+    type: 'Challenge',
     status: 'Winner',
     date: 'November 2025',
     tags: ['Qiskit', 'BB84', 'QKD', 'Cryptography', 'Education'],
